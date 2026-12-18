@@ -94,4 +94,3 @@ await copyFile(join(root, 'LICENSE'), join(out, 'LICENSE.txt'));
 await copyFile(join(root, 'PORTABLE.ru.md'), join(out, 'ПРОЧТИ МЕНЯ.txt'));
 await writeFile(join(out, 'Запустить.cmd'), '@echo off\r\nstart "" "%~dp0telegram-bot-manager.html"\r\n');
 console.log(`Portable HTML: ${Buffer.byteLength(html)} bytes → ${out}`);
-
