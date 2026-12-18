@@ -1,0 +1,871 @@
+<!doctype html>
+<!-- Personal portable edition of https://github.com/f1devbin/telegram-bot-manager
+MIT License
+
+Copyright (c) 2026 f1devbin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oj2yi1RroRGKGCNsYr24wN774rZXQ3L+5s4wbKdFXzs=' 'sha256-GXZrgkcnIZV0B2ZF0HpvnA0u4C0DZYBoOpfbky9AmvI='; style-src 'sha256-VrP6RXTPt+jOe8J4a4AUqa/pW/SHRUBrbojHxxGHKdI='; img-src data: blob: https: http://localhost:* http://127.0.0.1:*; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Telegram Bot Manager — личная версия</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2ZiNGY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFmNzRjOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz4KICA8cGF0aCBkPSJNMzIgOS41djYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iOSIgcj0iMy41IiBmaWxsPSIjZmZmIi8+CiAgPHJlY3QgeD0iMTMiIHk9IjE3IiB3aWR0aD0iMzgiIGhlaWdodD0iMzAiIHJ4PSIxMCIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjI0LjUiIGN5PSIzMSIgcj0iNC4yIiBmaWxsPSIjMWY3NGM4Ii8+CiAgPGNpcmNsZSBjeD0iMzkuNSIgY3k9IjMxIiByPSI0LjIiIGZpbGw9IiMxZjc0YzgiLz4KICA8cGF0aCBkPSJNMjUgNDAuNWgxNCIgc3Ryb2tlPSIjMWY3NGM4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04IDMxaDVNNTEgMzFoNSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMiA1MmwyMCAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii45Ii8+Cjwvc3ZnPgo=">
+<style>/* Telegram Bot Manager — styles. Light/dark via tokens; data-theme overrides the system preference. */
+:root {
+  --accent: #1d6aad;
+  --accent-hover: #17598f;
+  --on-accent: #ffffff;
+  --on-danger: #ffffff;
+  --accent-soft: #e3f0fb;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #f0f3f7;
+  --border: #dde3ea;
+  --text: #17212b;
+  --muted: #546375;
+  --success: #1f7a3c;
+  --success-soft: #e4f5e9;
+  --danger: #b8352f;
+  --danger-soft: #fdeceb;
+  --warn: #8a5a0e;
+  --warn-soft: #fdf4e3;
+  --code-bg: #f6f8fa;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 16px rgba(16, 24, 40, .06);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #5aa7f0;
+    --accent-hover: #7bb9f4;
+    --on-accent: #0e1621;
+    --on-danger: #0e1621;
+    --accent-soft: #1d3247;
+    --bg: #0e1621;
+    --surface: #17212b;
+    --surface-2: #1f2b38;
+    --border: #2b3947;
+    --text: #f2f5f8;
+    --muted: #8fa1b3;
+    --success: #5cc97b;
+    --success-soft: #19331f;
+    --danger: #f07471;
+    --danger-soft: #3a1f22;
+    --warn: #e5b45a;
+    --warn-soft: #362b17;
+    --code-bg: #111a24;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --accent: #5aa7f0;
+  --accent-hover: #7bb9f4;
+  --on-accent: #0e1621;
+  --on-danger: #0e1621;
+  --accent-soft: #1d3247;
+  --bg: #0e1621;
+  --surface: #17212b;
+  --surface-2: #1f2b38;
+  --border: #2b3947;
+  --text: #f2f5f8;
+  --muted: #8fa1b3;
+  --success: #5cc97b;
+  --success-soft: #19331f;
+  --danger: #f07471;
+  --danger-soft: #3a1f22;
+  --warn: #e5b45a;
+  --warn-soft: #362b17;
+  --code-bg: #111a24;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Links inside text must not rely on color alone. */
+p a, li a, td a, .hint a, .alert a, .footer-bottom a { text-decoration: underline; text-underline-offset: 2px; }
+.footer-links a, .dropdown-menu a, .guide-card, a.btn, .breadcrumbs a { text-decoration: none; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .6em; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 .8em; }
+
+code, .mono { font-family: var(--mono); font-size: .9em; }
+
+img, svg { max-width: 100%; }
+
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+.skip-link { position: absolute; left: 8px; top: -48px; background: var(--accent); color: var(--on-accent); padding: 8px 12px; border-radius: var(--radius-sm); z-index: 100; }
+.skip-link:focus { top: 8px; }
+
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.danger-text { color: var(--danger) !important; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 20;
+}
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 1.05rem; }
+.brand:hover { text-decoration: none; }
+.header-nav { display: flex; align-items: center; gap: 4px; }
+
+.dropdown { position: relative; }
+.dropdown > summary {
+  list-style: none; cursor: pointer; padding: 8px 10px; border-radius: var(--radius-sm);
+  color: var(--text); font-size: .95rem; user-select: none;
+}
+.dropdown > summary::-webkit-details-marker { display: none; }
+.dropdown > summary::after { content: "▾"; margin-left: 4px; color: var(--muted); }
+.dropdown > summary:hover { background: var(--surface-2); }
+.dropdown-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); min-width: 220px; margin: 0; padding: 6px;
+  list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  box-shadow: var(--shadow); z-index: 30;
+}
+.dropdown-menu a { display: block; padding: 8px 10px; border-radius: 6px; color: var(--text); white-space: nowrap; }
+.dropdown-menu a:hover, .dropdown-menu a[aria-current="page"] { background: var(--accent-soft); text-decoration: none; }
+
+.icon-btn {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius-sm);
+  border: 0; background: transparent; color: var(--text); cursor: pointer; padding: 0;
+}
+.icon-btn:hover { background: var(--surface-2); }
+.icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.icon-moon { display: none; }
+:root[data-theme="dark"] .icon-sun { display: none; }
+:root[data-theme="dark"] .icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-sun { display: none; }
+  :root:not([data-theme="light"]) .icon-moon { display: block; }
+}
+
+/* ---------- Buttons & forms ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid transparent;
+  font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; text-decoration: none;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.btn:hover { text-decoration: none; }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { border-color: var(--accent); }
+.btn-ghost { background: transparent; color: var(--accent); border-color: var(--border); }
+.btn-ghost:hover { background: var(--accent-soft); }
+.btn-danger { background: var(--danger); color: var(--on-danger); }
+.btn-danger:hover { filter: brightness(1.08); }
+.btn-block { width: 100%; }
+.btn-sm { min-height: 30px; padding: 4px 10px; font-size: .82rem; }
+.btn.is-busy { position: relative; color: transparent !important; }
+.btn.is-busy::after {
+  content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid currentColor; border-color: var(--muted) transparent var(--muted) transparent;
+  animation: spin .8s linear infinite;
+}
+.btn-primary.is-busy::after, .btn-danger.is-busy::after { border-color: var(--on-accent) transparent var(--on-accent) transparent; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.link-btn { background: none; border: 0; padding: 0 2px; color: var(--accent); cursor: pointer; font: inherit; font-size: .85rem; }
+.link-btn:hover { text-decoration: underline; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; min-width: 0; }
+.field.compact { margin: 10px 0 0; }
+.field.inline { flex-direction: row; align-items: center; gap: 8px; margin: 0; }
+.field label { font-weight: 600; font-size: .92rem; display: flex; justify-content: space-between; gap: 8px; }
+
+input[type="text"], input[type="password"], input[type="url"], input[type="number"], select, textarea {
+  width: 100%; min-height: 42px; padding: 9px 12px; font: inherit; font-size: .95rem;
+  color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+textarea { resize: vertical; min-height: 64px; }
+textarea.mono { font-family: var(--mono); font-size: .88rem; line-height: 1.6; }
+select { width: auto; max-width: 100%; }
+.field select { width: 100%; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); }
+input[type="file"] { font-size: .9rem; color: var(--muted); max-width: 100%; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; flex: none; }
+
+.input-group { display: flex; gap: 6px; }
+.input-group input { flex: 1; min-width: 0; }
+.input-group .btn { flex: none; }
+
+.hint { color: var(--muted); font-size: .84rem; margin: 0; }
+.field-error { color: var(--danger); font-size: .84rem; margin: 0; }
+.field-errors { margin: 4px 0 0; padding-left: 18px; color: var(--danger); font-size: .85rem; }
+.counter { font-weight: 400; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.counter.over { color: var(--danger); }
+
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; margin: 4px 0 14px; font-size: .93rem; }
+
+.fieldset { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin: 0 0 16px; min-width: 0; }
+.fieldset legend { font-weight: 600; padding: 0 6px; font-size: .95rem; }
+
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 10px; margin-bottom: 12px; }
+.segmented label { position: relative; cursor: pointer; }
+.segmented input { position: absolute; opacity: 0; }
+.segmented span { display: block; padding: 6px 14px; border-radius: 7px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.segmented input:checked + span { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.segmented input:focus-visible + span { outline: 2px solid var(--accent); }
+
+.check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.check-card {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; font-size: .9rem; min-width: 0;
+}
+.check-card:hover { border-color: var(--accent); }
+.check-card input { margin-top: 3px; }
+.check-card span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+.check-card code { overflow-wrap: anywhere; }
+.check-card small { flex-basis: 100%; color: var(--muted); font-size: .8rem; }
+.check-card:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+
+.update-group { margin-top: 14px; }
+.update-group-title { font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 8px; }
+
+.form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.form-actions.compact { margin: 0; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 12px; }
+@media (max-width: 860px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .grid-2, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ---------- Cards, alerts, badges ---------- */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+.alert { padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: .92rem; border: 1px solid transparent; overflow-wrap: anywhere; }
+.alert p { margin: 6px 0 0; }
+.alert-danger { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+.alert-warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+.alert-info { background: var(--accent-soft); color: var(--text); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.alert code { color: inherit; }
+.muted-inline { opacity: .8; font-size: .85rem; }
+
+.badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .74rem; font-weight: 700; line-height: 1.6; white-space: nowrap; }
+.badge-success { background: var(--success-soft); color: var(--success); }
+.badge-danger { background: var(--danger-soft); color: var(--danger); }
+.badge-warn { background: var(--warn-soft); color: var(--warn); }
+.badge-neutral { background: var(--surface-2); color: var(--muted); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { background: var(--surface-2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; font-size: .78rem; }
+
+/* ---------- Hero / connect ---------- */
+.hero { padding: 48px 0 40px; background: radial-gradient(1200px 400px at 10% -10%, var(--accent-soft), transparent 70%); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 28px; } }
+.eyebrow { display: inline-block; font-size: .82rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 60ch; }
+.hero-points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.hero-points li { padding-left: 28px; position: relative; }
+.hero-points li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--success-soft); color: var(--success); font-size: .75rem; font-weight: 700; display: grid; place-items: center; margin-top: 3px; }
+.connect-card { padding: 24px; }
+.connect-card h2 { font-size: 1.25rem; }
+.advanced { margin: 4px 0 14px; }
+.advanced summary { cursor: pointer; color: var(--accent); font-size: .9rem; margin-bottom: 10px; }
+.privacy-note { margin: 12px 0 0; font-size: .82rem; color: var(--muted); text-align: center; }
+
+/* ---------- App ---------- */
+.app { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 20px; padding-top: 24px; padding-bottom: 40px; align-items: start; }
+@media (max-width: 960px) { .app { grid-template-columns: minmax(0, 1fr); } }
+
+.sidebar { padding: 20px; text-align: center; position: sticky; top: 76px; }
+@media (max-width: 960px) {
+  .sidebar { position: static; display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; text-align: left; padding: 16px; }
+  .sidebar .avatar { width: 72px; height: 72px; margin: 0; grid-row: span 2; }
+  .sidebar .avatar-fallback { font-size: 1.8rem; }
+  .sidebar .bot-name { align-self: end; }
+  .sidebar .bot-username { margin-bottom: 8px; }
+  .sidebar .kv, .sidebar .caps, .sidebar .sidebar-actions { grid-column: 1 / -1; }
+  .sidebar-actions { grid-template-columns: 1fr 1fr; }
+}
+.avatar { width: 112px; height: 112px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; position: relative; background: linear-gradient(135deg, #72d5fd, #2a9ef1); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.avatar-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: #fff; font-size: 2.6rem; font-weight: 700; }
+.bot-name { font-size: 1.2rem; margin-bottom: 2px; overflow-wrap: anywhere; }
+.bot-username { display: block; margin-bottom: 14px; font-weight: 600; }
+.kv { margin: 0 0 14px; text-align: left; border-top: 1px solid var(--border); }
+.kv > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .9rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.sidebar-title { text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 10px 0 8px; cursor: pointer; }
+.caps > summary::marker { color: var(--muted); }
+.flags { list-style: none; margin: 0 0 10px; padding: 0; text-align: left; font-size: .88rem; display: grid; gap: 4px; }
+.flags li { display: flex; gap: 8px; align-items: flex-start; }
+.flags .flag-icon { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 700; flex: none; margin-top: 2px; }
+.flags .on .flag-icon { background: var(--success-soft); color: var(--success); }
+.flags .off { color: var(--muted); }
+.flags .off .flag-icon { background: var(--surface-2); }
+.sidebar .hint { text-align: left; }
+.sidebar-actions { display: grid; gap: 8px; margin-top: 16px; }
+
+.tabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 14px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); scrollbar-width: thin; }
+.tabs [role="tab"] { flex: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; font-size: .92rem; padding: 9px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+.tabs [role="tab"]:hover { color: var(--text); background: var(--surface-2); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--on-accent); background: var(--accent); }
+
+.panel { padding: 24px; }
+@media (max-width: 640px) { .panel, .connect-card { padding: 16px; } }
+.panel.is-loading { opacity: .6; pointer-events: none; transition: opacity .2s; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.panel-head h2, .panel-head h3 { margin: 0; }
+.panel h3 { margin-top: 8px; }
+.form { margin-top: 18px; }
+.divider { border: 0; border-top: 1px solid var(--border); margin: 28px 0 8px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
+.stat-wide { grid-column: 1 / -1; }
+.stat-label { display: block; font-size: .76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.stat-value { font-weight: 600; overflow-wrap: anywhere; }
+.stat-warn .stat-value { color: var(--danger); }
+.url-value { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+
+.danger-zone { margin-top: 28px; border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--border)); border-radius: var(--radius); padding: 4px 16px; }
+.danger-zone h3 { margin: 14px 0 4px; color: var(--danger); }
+.danger-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border); }
+.danger-zone h3 + .danger-row { border-top: 0; }
+.danger-row > div { flex: 1; min-width: 0; }
+.danger-row .check { margin: 8px 0 0; }
+.danger-title { font-weight: 600; margin: 0 0 2px; }
+@media (max-width: 640px) { .danger-row { flex-direction: column; align-items: stretch; } }
+
+.code-wrap { position: relative; }
+.code { background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin: 0 0 10px; overflow-x: auto; font-size: .82rem; line-height: 1.5; max-height: 420px; }
+.code code { font-size: inherit; white-space: pre; }
+.code-copy { position: absolute; top: 6px; right: 6px; background: var(--surface); }
+.curl-box { margin-top: 14px; }
+.curl-box .hint { margin-bottom: 6px; }
+
+.stack { display: grid; gap: 8px; margin-bottom: 20px; }
+.disclosure { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.disclosure > summary { cursor: pointer; padding: 10px 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .9rem; }
+.disclosure > *:not(summary) { margin-left: 12px; margin-right: 12px; }
+.disclosure[open] > summary { border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+.log-time, .log-duration { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .82rem; }
+.log-duration { margin-left: auto; }
+.log-entry.ok .log-status { color: var(--success); font-weight: 700; }
+.log-entry.failed .log-status { color: var(--danger); font-weight: 700; }
+
+/* ---------- Toasts ---------- */
+.toast-region { position: fixed; right: 16px; bottom: 16px; left: 16px; display: grid; justify-items: end; gap: 8px; z-index: 50; pointer-events: none; }
+.toast { pointer-events: auto; max-width: min(460px, 100%); padding: 12px 16px; border-radius: 10px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-left: 4px solid var(--success); box-shadow: var(--shadow); font-size: .92rem; white-space: pre-line; animation: toast-in .2s ease-out; overflow-wrap: anywhere; }
+.toast-error { border-left-color: var(--danger); }
+.toast-info { border-left-color: var(--accent); }
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0; } }
+
+/* ---------- Landing & guides ---------- */
+.lang-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; }
+.lang-suggest p { margin: 0; flex: 1 1 240px; }
+
+.section { padding: 44px 16px; }
+.section > h2 { font-size: 1.7rem; margin-bottom: 20px; }
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.feature { padding: 20px; }
+.feature h3 { display: flex; gap: 10px; align-items: center; font-size: 1.05rem; }
+.feature p { color: var(--muted); margin: 0; font-size: .95rem; }
+.feature-icon { font-size: 1.3rem; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.steps li { counter-increment: step; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 20px 20px 64px; position: relative; }
+.steps li::before { content: counter(step); position: absolute; left: 20px; top: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; display: grid; place-items: center; }
+.steps strong { display: block; margin-bottom: 4px; }
+.steps span { color: var(--muted); font-size: .95rem; }
+.check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 860px; }
+.check-list li { padding-left: 30px; position: relative; }
+.check-list li::before { content: "🔒"; position: absolute; left: 0; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.guide-card { display: block; padding: 18px 20px; color: var(--text); }
+.guide-card:hover { text-decoration: none; border-color: var(--accent); }
+.guide-card strong { display: block; color: var(--accent); margin-bottom: 4px; }
+.guide-card span { color: var(--muted); font-size: .92rem; }
+.faq { display: grid; gap: 10px; max-width: 900px; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.faq summary { cursor: pointer; padding: 14px 16px; font-weight: 600; }
+.faq details > div { padding: 0 16px 14px; color: var(--muted); }
+.faq details > div p:last-child { margin-bottom: 0; }
+
+.article { max-width: 860px; padding-top: 32px; padding-bottom: 48px; }
+.breadcrumbs { font-size: .88rem; color: var(--muted); margin-bottom: 14px; }
+.breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
+.breadcrumbs li + li::before { content: "/"; margin-right: 6px; color: var(--border); }
+.article h2 { margin-top: 1.6em; }
+.article ul, .article ol { padding-left: 1.3em; }
+.article li { margin-bottom: .35em; }
+.article table { width: 100%; border-collapse: collapse; margin: 0 0 1em; font-size: .92rem; display: block; overflow-x: auto; }
+.article th, .article td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.article th { background: var(--surface-2); }
+.article :not(pre) > code { background: var(--surface-2); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.cta { margin: 28px 0; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--accent-soft); border-color: transparent; }
+.cta p { margin: 0; font-weight: 600; }
+.related { margin-top: 32px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 32px 0 20px; margin-top: 24px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-brand { font-weight: 700; margin-bottom: 6px; }
+.footer-title { font-weight: 700; font-size: .9rem; margin-bottom: 8px; }
+.footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .92rem; }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--border); margin-top: 24px; padding-top: 16px; }
+
+body.is-connected .site-footer { margin-top: 0; }
+
+@media (max-width: 520px) {
+  .brand span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.scope-grid { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.scope-grid > .field { flex: 1 1 220px; }
+
+.hero-grid { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.localization-control { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; min-width: 0; }
+.localization-control > select { flex: 1; min-width: 120px; width: auto; }
+.localization-picker { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.localization-picker select { flex: 1; min-width: 120px; width: auto; }
+.localization-status { flex-basis: 100%; max-width: 100%; overflow-wrap: anywhere; }
+.panel-head .field.inline { flex-wrap: wrap; max-width: 100%; }
+</style>
+<script>// Loaded synchronously in <head> to apply the saved theme before first paint.
+(function () {
+  try {
+    var theme = localStorage.getItem('tbm.private.theme');
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  } catch (e) { /* storage unavailable */ }
+})();</script>
+</head><body class="page-home">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header"><div class="container header-row">
+<a class="brand" href="#main"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2ZiNGY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFmNzRjOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz4KICA8cGF0aCBkPSJNMzIgOS41djYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iOSIgcj0iMy41IiBmaWxsPSIjZmZmIi8+CiAgPHJlY3QgeD0iMTMiIHk9IjE3IiB3aWR0aD0iMzgiIGhlaWdodD0iMzAiIHJ4PSIxMCIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjI0LjUiIGN5PSIzMSIgcj0iNC4yIiBmaWxsPSIjMWY3NGM4Ii8+CiAgPGNpcmNsZSBjeD0iMzkuNSIgY3k9IjMxIiByPSI0LjIiIGZpbGw9IiMxZjc0YzgiLz4KICA8cGF0aCBkPSJNMjUgNDAuNWgxNCIgc3Ryb2tlPSIjMWY3NGM4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04IDMxaDVNNTEgMzFoNSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMiA1MmwyMCAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii45Ii8+Cjwvc3ZnPgo=" width="32" height="32" alt=""><span>Telegram Bot Manager</span></a>
+<nav class="header-nav" aria-label="Основная навигация">      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Переключить тёмную тему" title="Переключить тёмную тему">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M1.5 12h3M19.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      </button></nav>
+</div></header>
+<main id="main"><section class="hero" id="connect-section">
+  <div class="container hero-grid">
+<form class="card connect-card" id="connect-form" novalidate>
+      <h2>Подключите бота</h2>
+      <div class="field">
+        <label for="token">Токен бота</label>
+        <div class="input-group">
+          <input id="token" name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="123456789:AAH…" required>
+          <button type="button" class="btn btn-ghost" data-reveal="token" aria-pressed="false">Показать</button>
+        </div>
+        <p class="hint">Возьмите его у <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → /mybots → API Token.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="remember"> <span>Запомнить на этом устройстве</span></label>
+      <details class="advanced">
+        <summary>Дополнительно: сервер API</summary>
+        <div class="field">
+          <label for="api-base">URL сервера Bot API</label>
+          <input id="api-base" type="url" placeholder="https://api.telegram.org" spellcheck="false">
+          <p class="hint">Оставьте пустым для <code>https://api.telegram.org</code>. Укажите свой <a href="https://github.com/f1devbin/telegram-bot-manager#cors-proxy" target="_blank" rel="noopener">прокси</a>, если Telegram заблокирован в вашей сети, или локальный сервер Bot API.</p>
+        </div>
+      </details>
+      <div class="alert alert-danger" id="connect-error" role="alert" hidden></div>
+      <button class="btn btn-primary btn-block" type="submit">Подключить</button>
+      <p class="privacy-note">🔒 Токен остаётся в вашем браузере и отправляется только на сервер Bot API.</p>
+    </form>
+  </div>
+  <noscript><div class="container"><p class="alert alert-danger">Для работы Telegram Bot Manager нужен JavaScript: все запросы к Telegram Bot API отправляются прямо из вашего браузера.</p></div></noscript>
+</section>
+
+<section class="container app" id="app" hidden aria-label="Настройки бота">
+  <aside class="card sidebar">
+    <div class="avatar" id="bot-avatar"><span class="avatar-fallback" id="bot-avatar-fallback"></span></div>
+    <h2 class="bot-name" id="bot-name"></h2>
+    <a class="bot-username" id="bot-username" target="_blank" rel="noopener"></a>
+    <dl class="kv">
+      <div><dt>ID</dt><dd><code id="bot-id"></code> <button type="button" class="link-btn" data-copy-from="bot-id">Копировать</button></dd></div>
+      <div><dt>Вебхук</dt><dd id="bot-webhook-status"></dd></div>
+      <div><dt>Баланс Stars</dt><dd id="bot-stars">—</dd></div>
+    </dl>
+    <details class="caps" id="bot-caps">
+      <summary class="sidebar-title">Возможности</summary>
+      <ul class="flags" id="bot-flags"></ul>
+      <p class="hint">Эти параметры меняются в <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → Bot Settings.</p>
+    </details>
+    <div class="sidebar-actions">
+      <button type="button" class="btn btn-secondary" id="refresh-all">Обновить</button>
+      <button type="button" class="btn btn-ghost danger-text" id="disconnect">Отключить</button>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <div class="tabs" role="tablist" aria-label="Настройки бота">
+      <button type="button" role="tab" id="tab-webhook" aria-controls="panel-webhook" data-tab="webhook">Вебхук</button>
+      <button type="button" role="tab" id="tab-profile" aria-controls="panel-profile" data-tab="profile">Профиль</button>
+      <button type="button" role="tab" id="tab-commands" aria-controls="panel-commands" data-tab="commands">Команды</button>
+      <button type="button" role="tab" id="tab-menu" aria-controls="panel-menu" data-tab="menu">Кнопка меню</button>
+      <button type="button" role="tab" id="tab-rights" aria-controls="panel-rights" data-tab="rights">Права админа</button>
+      <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" data-tab="settings">Настройки</button>
+      <button type="button" role="tab" id="tab-dev" aria-controls="panel-dev" data-tab="dev">Разработчику</button>
+    </div>
+
+    <!-- Webhook -->
+    <section class="card panel" role="tabpanel" id="panel-webhook" aria-labelledby="tab-webhook" hidden>
+      <div class="panel-head">
+        <h2>Состояние вебхука</h2>
+        <button type="button" class="btn btn-ghost" id="webhook-refresh">Обновить</button>
+      </div>
+      <div id="webhook-status" aria-live="polite"></div>
+
+      <form id="webhook-form" class="form" novalidate>
+        <h3>Установить вебхук</h3>
+        <div class="field">
+          <label for="wh-url">URL вебхука</label>
+          <input id="wh-url" type="url" required placeholder="https://example.com/telegram/webhook" spellcheck="false">
+          <p class="hint">Только HTTPS. Поддерживаемые порты: 443, 80, 88, 8443.</p>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="wh-secret">Секретный токен</label>
+            <div class="input-group">
+              <input id="wh-secret" type="password" maxlength="256" autocomplete="off" spellcheck="false" placeholder="A-Z a-z 0-9 _ -">
+              <button type="button" class="btn btn-ghost" data-reveal="wh-secret" aria-pressed="false">Показать</button>
+              <button type="button" class="btn btn-ghost" id="wh-secret-generate">Сгенерировать</button>
+            </div>
+            <p class="hint">Передаётся в заголовке X-Telegram-Bot-Api-Secret-Token. Telegram его не возвращает — сохраните на своём сервере. Пусто = без секрета.</p>
+          </div>
+          <div class="field">
+            <label for="wh-max">Макс. соединений</label>
+            <input id="wh-max" type="number" min="1" max="100" step="1" value="40">
+            <p class="hint">1–100, по умолчанию 40. Уменьшите, чтобы снизить нагрузку на сервер.</p>
+          </div>
+          <div class="field">
+            <label for="wh-ip">Фиксированный IP-адрес (необязательно)</label>
+            <input id="wh-ip" type="text" spellcheck="false" placeholder="203.0.113.10">
+            <p class="hint">Отправлять обновления на этот IP вместо определения адреса домена через DNS.</p>
+          </div>
+          <div class="field">
+            <label for="wh-cert">Самоподписанный сертификат (необязательно)</label>
+            <input id="wh-cert" type="file" accept=".pem,.crt,.cer,.key,application/x-pem-file">
+            <p class="hint">Загрузите публичный ключ (PEM), только если сервер использует самоподписанный сертификат.</p>
+          </div>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend id="wh-updates-legend">allowed_updates</legend>
+          <div class="segmented" role="radiogroup" aria-labelledby="wh-updates-legend">
+            <label><input type="radio" name="wh-updates-mode" value="default" checked> <span>По умолчанию</span></label>
+            <label><input type="radio" name="wh-updates-mode" value="custom"> <span>Выбрать типы</span></label>
+          </div>
+          <p class="hint">По умолчанию = все типы обновлений, кроме <code>chat_member</code>, <code>message_reaction</code> и <code>message_reaction_count</code>; они приходят, только если выбраны явно.</p>
+          <div id="wh-updates" class="updates" hidden></div>
+        </fieldset>
+
+        <label class="check"><input type="checkbox" id="wh-drop"> <span>Удалить ожидающие обновления (drop_pending_updates)</span></label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Установить вебхук</button>
+          <button type="button" class="btn btn-ghost" data-curl="webhook-form">Показать curl</button>
+        </div>
+        <div class="curl-box" hidden></div>
+      </form>
+
+      <div class="danger-zone">
+        <h3>Опасная зона</h3>
+        <form id="drop-form" class="danger-row" novalidate>
+          <div>
+            <p class="danger-title">Очистить очередь обновлений</p>
+            <p class="hint">Заново устанавливает текущий вебхук с drop_pending_updates. Введите секретный токен ещё раз, чтобы его сохранить, иначе он будет удалён. Фиксированный IP и загруженный сертификат не сохраняются — в этом случае используйте форму выше.</p>
+            <div class="field compact">
+              <label for="drop-secret">Текущий секретный токен (необязательно)</label>
+              <div class="input-group">
+                <input id="drop-secret" type="password" maxlength="256" autocomplete="off" spellcheck="false">
+                <button type="button" class="btn btn-ghost" data-reveal="drop-secret" aria-pressed="false">Показать</button>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-secondary">Очистить очередь</button>
+        </form>
+        <form id="delete-webhook-form" class="danger-row" novalidate>
+          <div>
+            <p class="danger-title">Удалить вебхук</p>
+            <p class="hint">Бот перестанет получать обновления на этот URL и снова сможет использовать getUpdates (long polling).</p>
+            <label class="check"><input type="checkbox" id="delete-drop"> <span>Удалить ожидающие обновления (drop_pending_updates)</span></label>
+          </div>
+          <button type="submit" class="btn btn-danger">Удалить вебхук</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section class="card panel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" hidden>
+      <div class="panel-head">
+        <h2>Профиль бота</h2>
+        <div class="field inline">
+          <label for="profile-lang">Язык</label>
+          <select id="profile-lang" data-language-select></select>
+        </div>
+      </div>
+      <p class="muted">Имя и описания можно задать отдельно для каждого языка пользователя. «Все языки» — значение по умолчанию.</p>
+      <form id="profile-form" class="form" novalidate>
+        <div class="field">
+          <label for="profile-name">Имя <span class="counter" data-counter="profile-name" data-max="64"></span></label>
+          <input id="profile-name" type="text" maxlength="64">
+        </div>
+        <div class="field">
+          <label for="profile-short">Короткое описание <span class="counter" data-counter="profile-short" data-max="120"></span></label>
+          <textarea id="profile-short" rows="2" maxlength="120"></textarea>
+          <p class="hint">Показывается в профиле бота и в превью ссылок на него.</p>
+        </div>
+        <div class="field">
+          <label for="profile-description">Описание <span class="counter" data-counter="profile-description" data-max="512"></span></label>
+          <textarea id="profile-description" rows="6" maxlength="512"></textarea>
+          <p class="hint">Показывается в пустом чате: «Что умеет этот бот?».</p>
+        </div>
+        <p class="hint">Для конкретного языка пустое поле удаляет локализованное значение. Отправляются только изменённые поля.</p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Сохранить профиль</button>
+          <button type="button" class="btn btn-ghost" data-curl="profile-form">Показать curl</button>
+        </div>
+        <div class="curl-box" hidden></div>
+      </form>
+
+      <hr class="divider">
+
+      <form id="photo-form" class="form" novalidate>
+        <h3 id="photo-type-title">Фото профиля</h3>
+        <p class="muted">Загрузите новое фото или видеоаватар бота (setMyProfilePhoto).</p>
+        <div class="segmented" role="radiogroup" aria-labelledby="photo-type-title">
+          <label><input type="radio" name="photo-type" value="static" checked> <span>Фото</span></label>
+          <label><input type="radio" name="photo-type" value="animated"> <span>Видео</span></label>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="photo-file">Файл</label>
+            <input id="photo-file" type="file" accept="image/jpeg,image/png,video/mp4">
+            <p class="hint" id="photo-hint-static">Лучше всего подходит квадратный JPEG или PNG.</p>
+            <p class="hint" id="photo-hint-animated" hidden>Квадратное видео MPEG4 без звука длиной несколько секунд — как обычный видеоаватар в Telegram.</p>
+          </div>
+          <div class="field" id="photo-frame-field" hidden>
+            <label for="photo-frame">Кадр обложки (секунда)</label>
+            <input id="photo-frame" type="number" min="0" step="0.1" value="0">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Загрузить</button>
+          <button type="button" class="btn btn-ghost danger-text" id="photo-remove">Удалить фото</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Commands -->
+    <section class="card panel" role="tabpanel" id="panel-commands" aria-labelledby="tab-commands" hidden>
+      <div class="panel-head">
+        <h2>Команды бота</h2>
+      </div>
+      <p class="muted">Команды показываются в кнопке Menu и в подсказках при вводе «/». Для каждой области видимости и языка можно задать свой список.</p>
+      <div class="scope-grid">
+        <div class="field">
+          <label for="cmd-scope">Область (scope)</label>
+          <select id="cmd-scope"></select>
+        </div>
+        <div class="field" id="cmd-chat-field" hidden>
+          <label for="cmd-chat-id">chat_id</label>
+          <input id="cmd-chat-id" type="text" spellcheck="false" placeholder="-1001234567890 / @group">
+        </div>
+        <div class="field" id="cmd-user-field" hidden>
+          <label for="cmd-user-id">user_id</label>
+          <input id="cmd-user-id" type="text" inputmode="numeric" spellcheck="false" placeholder="123456789">
+        </div>
+        <div class="field">
+          <label for="cmd-lang">Язык</label>
+          <select id="cmd-lang" data-language-select></select>
+        </div>
+      </div>
+      <p class="hint" id="cmd-scope-hint"></p>
+      <form id="commands-form" class="form" novalidate>
+        <div class="field">
+          <label for="cmd-text">Команды <span class="counter" id="cmd-count"></span></label>
+          <textarea id="cmd-text" rows="10" class="mono" spellcheck="false" placeholder="start - Запустить бота&#10;help - Помощь&#10;settings - Настройки"></textarea>
+          <p class="hint">По одной на строку: <code>команда - описание</code>. До 100 команд; имя: a–z, 0–9, _ (до 32 символов); описание: 1–256 символов. Добавьте <code>[ephemeral]</code> в конец для команд, ответ на которые видит только отправитель.</p>
+          <ul class="field-errors" id="cmd-errors"></ul>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Сохранить команды</button>
+          <button type="button" class="btn btn-ghost" id="cmd-load">Перезагрузить</button>
+          <button type="button" class="btn btn-ghost" data-curl="commands-form">Показать curl</button>
+          <button type="button" class="btn btn-ghost danger-text" id="cmd-delete">Удалить для этой области</button>
+        </div>
+        <div class="curl-box" hidden></div>
+      </form>
+    </section>
+
+    <!-- Menu button -->
+    <section class="card panel" role="tabpanel" id="panel-menu" aria-labelledby="tab-menu" hidden>
+      <div class="panel-head">
+        <h2 id="menu-title">Кнопка меню</h2>
+      </div>
+      <p class="muted">Кнопка рядом с полем ввода в личных чатах: открывает список команд или ваше Web App (Mini App).</p>
+      <p class="hint">Главное Mini App (кнопка «Open» в профиле бота) настраивается только в <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → /mybots → Bot Settings → Configure Mini App; дополнительные Mini App со своими ссылками создаются командой /newapp. Включено ли главное Mini App, видно слева в блоке «Возможности».</p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="menu-chat-id">ID личного чата (необязательно)</label>
+          <div class="input-group">
+            <input id="menu-chat-id" type="text" inputmode="numeric" spellcheck="false" placeholder="Пусто = по умолчанию для всех чатов">
+            <button type="button" class="btn btn-ghost" id="menu-load">Загрузить</button>
+          </div>
+        </div>
+      </div>
+      <form id="menu-form" class="form" novalidate>
+        <div class="segmented" role="radiogroup" aria-labelledby="menu-title">
+          <label><input type="radio" name="menu-type" value="default" checked> <span>По умолчанию</span></label>
+          <label><input type="radio" name="menu-type" value="commands"> <span>Команды</span></label>
+          <label><input type="radio" name="menu-type" value="web_app"> <span>Web App</span></label>
+        </div>
+        <div class="grid-2" id="menu-webapp-fields" hidden>
+          <div class="field">
+            <label for="menu-text">Текст кнопки</label>
+            <input id="menu-text" type="text" placeholder="Open app">
+          </div>
+          <div class="field">
+            <label for="menu-url">URL Web App</label>
+            <input id="menu-url" type="url" spellcheck="false" placeholder="https://example.com/app">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Сохранить кнопку меню</button>
+          <button type="button" class="btn btn-ghost" data-curl="menu-form">Показать curl</button>
+        </div>
+        <div class="curl-box" hidden></div>
+      </form>
+    </section>
+
+    <!-- Admin rights -->
+    <section class="card panel" role="tabpanel" id="panel-rights" aria-labelledby="tab-rights" hidden>
+      <div class="panel-head">
+        <h2 id="rights-title">Права администратора по умолчанию</h2>
+      </div>
+      <p class="muted">Права, которые предлагаются пользователю при добавлении бота администратором. Пользователь может изменить их перед подтверждением.</p>
+      <div class="segmented" role="radiogroup" aria-labelledby="rights-title">
+        <label><input type="radio" name="rights-target" value="groups" checked> <span>Группы и супергруппы</span></label>
+        <label><input type="radio" name="rights-target" value="channels"> <span>Каналы</span></label>
+      </div>
+      <form id="rights-form" class="form" novalidate>
+        <div class="check-grid" id="rights-grid"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Сохранить права</button>
+          <button type="button" class="btn btn-ghost" id="rights-all">Выбрать все</button>
+          <button type="button" class="btn btn-ghost" id="rights-none">Снять все</button>
+          <button type="button" class="btn btn-ghost" data-curl="rights-form">Показать curl</button>
+          <button type="button" class="btn btn-ghost danger-text" id="rights-clear">Сбросить</button>
+        </div>
+        <div class="curl-box" hidden></div>
+      </form>
+    </section>
+
+    <!-- Bot settings -->
+    <section class="card panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+      <div class="panel-head">
+        <h2 id="settings-title">Настройки бота</h2>
+      </div>
+      <p class="muted">Изменение настроек бота. Отправляются только изменённые поля.</p>
+      <form id="settings-form" class="form" novalidate>
+        <div id="settings-fields"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+          <button type="button" class="btn btn-ghost" data-curl="settings-form">Показать curl</button>
+        </div>
+        <div class="curl-box" hidden></div>
+      </form>
+    </section>
+
+    <!-- Developer -->
+    <section class="card panel" role="tabpanel" id="panel-dev" aria-labelledby="tab-dev" hidden>
+      <div class="panel-head">
+        <h2>Инструменты разработчика</h2>
+      </div>
+      <h3>Сырые ответы API</h3>
+      <p class="muted">Последний результат каждого get*-метода, вызванного в этой сессии.</p>
+      <div id="raw-data" class="stack"></div>
+      <div class="panel-head">
+        <h3>Журнал запросов</h3>
+        <button type="button" class="btn btn-ghost" id="log-clear">Очистить</button>
+      </div>
+      <p class="muted">Последние 100 запросов. Токен бота не показывается, секретные токены скрыты.</p>
+      <div id="request-log" class="stack"></div>
+    </section>
+  </div>
+</section>
+
+<div class="toast-region" id="toast-region"></div>
+<script type="application/json" id="i18n-data">{"langSuggest":{"text":"Сайт также доступен на других языках.","open":"Открыть версию на языке {language}","dismiss":"Скрыть"},"common":{"copied":"Скопировано в буфер обмена","copyFailed":"Не удалось скопировать — выделите текст вручную","copy":"Копировать","yes":"Да","no":"Нет","show":"Показать","hide":"Скрыть","allLanguages":"Все языки (по умолчанию)","selectAll":"Выбрать все","selectNone":"Снять все","curlHint":"Сначала задайте переменные: export BOT_TOKEN=… (и WEBHOOK_SECRET=…, если используется)."},"time":{"seconds":"{n} с","minutes":"{n} мин","hours":"{n} ч"},"errors":{"network":"Ошибка сети: не удалось получить ответ от выбранного сервера Bot API. Проверьте адрес, подключение и настройки CORS на сервере. Для локального HTML браузер отправляет Origin: null.","timeout":"Сервер Bot API не ответил вовремя. Попробуйте ещё раз.","unauthorized":"Telegram отклонил токен. Проверьте его в @BotFather (возможно, он был отозван).","flood":"Слишком много запросов: Telegram просит подождать {time} перед повторной попыткой.","telegram":"Ошибка Telegram: {description}"},"validation":{"token_format":"Это не похоже на токен бота. Ожидаемый формат: 123456789:AAH…","url_invalid":"Введите корректный URL.","url_https":"URL должен начинаться с https://","url_port":"Поддерживаются только порты 443, 80, 88 и 8443.","secret_format":"1–256 символов: только A–Z, a–z, 0–9, _ и -.","ip_format":"Введите корректный IPv4- или IPv6-адрес.","max_connections":"Введите целое число от 1 до 100.","language_code":"Используйте двухбуквенный код в нижнем регистре, например ru.","chat_id":"Введите числовой ID чата или @username.","user_id":"Введите числовой ID пользователя.","too_long":"Слишком длинно: максимум {max} символов.","required":"Обязательное поле.","file_required":"Выберите файл.","updates_empty":"Выберите хотя бы один тип обновлений или переключитесь на «По умолчанию».","cmd_format":"ожидается «команда - описание»","cmd_name":"неверная команда «{value}»: только a–z, 0–9 и _, до {max} символов","cmd_description":"описание «{value}» должно быть от 1 до 256 символов","cmd_duplicate":"команда «{value}» повторяется","cmd_limit":"Слишком много команд: максимум 100.","file_size":"Файл слишком большой (максимум {max} МБ)","file_type":"Неподдерживаемый тип файла"},"me":{"can_join_groups":"Можно добавлять в группы","can_read_all_group_messages":"Читает все сообщения групп (privacy mode выкл.)","supports_inline_queries":"Inline-режим","can_connect_to_business":"Telegram Business","has_main_web_app":"Основное Mini App","has_topics_enabled":"Темы в личных чатах","allows_users_to_create_topics":"Пользователи создают темы","supports_guest_queries":"Гостевой режим","supports_join_request_queries":"Обработка заявок на вступление","can_manage_bots":"Может управлять другими ботами","needs_inline_query_location":"Запрашивает геолокацию в inline-запросах","has_topic_sidebar":"Показывает сайдбар тем"},"webhook":{"statusPolling":"Не установлен","statusError":"Ошибки","statusActive":"Активен","notSet":"Вебхук не установлен — бот получает обновления через getUpdates (long polling).","none":"—","updatesDefaultShort":"По умолчанию (всё, кроме chat_member и реакций)","statUrl":"URL","statPending":"Ожидают доставки","statMax":"Макс. соединений","statIp":"IP-адрес","statCert":"Свой сертификат","statUpdates":"allowed_updates","lastError":"Последняя ошибка доставки:","syncError":"Последняя ошибка синхронизации:","syncErrorHint":"Telegram не смог синхронизировать обновления между дата-центрами. Обычно это временно и не связано с вашим сервером.","optIn":"явно","secretGenerated":"Секрет создан. Сохраните его в конфиге сервера до установки вебхука.","saved":"Вебхук сохранён.","noWebhook":"Вебхук не установлен.","dropConfirm":{"one":"Удалить {count} ожидающее обновление? Оно будет потеряно.","few":"Удалить {count} ожидающих обновления? Они будут потеряны.","many":"Удалить {count} ожидающих обновлений? Они будут потеряны.","other":"Удалить {count} ожидающих обновлений? Они будут потеряны."},"dropped":"Очередь обновлений очищена.","deleteConfirm":"Удалить вебхук? Бот перестанет получать обновления на этот URL.","deleted":"Вебхук удалён. Теперь бот может использовать getUpdates.","hints":{"ssl":"Проблема с сертификатом: установите полную цепочку (fullchain.pem), обновите истёкший сертификат или загрузите публичный ключ самоподписанного.","dns":"Telegram не может определить адрес домена. Проверьте DNS-записи A/AAAA или укажите фиксированный IP.","refused":"На этом хосте и порту никто не принимает соединения, или файрвол блокирует Telegram. Проверьте сервер и порт.","timeout":"Сервер недоступен или отвечает слишком медленно. Сразу отвечайте 200 и обрабатывайте обновления асинхронно.","http3xx":"Адрес отвечает редиректом. Telegram не следует редиректам — укажите конечный URL.","http4xx":"Сервер отклоняет запрос: проверьте путь в URL, авторизацию и проверку секретного токена.","http5xx":"Обработчик падает. Смотрите логи сервера и upstream за reverse proxy."}},"updateGroups":{"messages":"Сообщения","interactions":"Кнопки, inline и реакции","members":"Участники и чаты","payments":"Платежи","business":"Telegram Business","other":"Опросы и прочее"},"updates":{"message":"Новые сообщения","edited_message":"Изменённые сообщения","channel_post":"Посты в каналах","edited_channel_post":"Изменённые посты","guest_message":"Гостевые сообщения из чатов без бота","callback_query":"Нажатия inline-кнопок","inline_query":"Inline-запросы","chosen_inline_result":"Выбранные inline-результаты","message_reaction":"Реакции пользователей","message_reaction_count":"Счётчики анонимных реакций","stopped_message_generation":"Остановка генерации сообщения","widget_query":"Запросы из виджетов","shared_widget_query":"Запросы из общих виджетов","my_chat_member":"Бот добавлен, удалён или заблокирован","chat_member":"Изменение статуса участников","chat_join_request":"Заявки на вступление","chat_boost":"Бусты чата","removed_chat_boost":"Отменённые бусты","shipping_query":"Запросы доставки","pre_checkout_query":"Подтверждение оплаты","purchased_paid_media":"Покупки платного контента","subscription":"Изменения подписок","business_connection":"Подключения Business","business_message":"Сообщения Business","edited_business_message":"Изменённые сообщения Business","deleted_business_messages":"Удалённые сообщения Business","poll":"Состояние опросов","poll_answer":"Ответы в опросах","managed_bot":"Изменения управляемых ботов"},"profile":{"noChanges":"Изменений нет.","saved":"Профиль сохранён.","fields":{"name":"Имя","short":"Короткое описание","description":"Описание"}},"photo":{"saved":"Фото профиля обновлено.","removeConfirm":"Удалить фото профиля бота?","removed":"Фото профиля удалено."},"commands":{"line":"Строка {n}","saved":{"one":"Сохранена {n} команда.","few":"Сохранено {n} команды.","many":"Сохранено {n} команд.","other":"Сохранено {n} команд."},"deleteConfirm":"Удалить список команд для этой области и языка?","deleted":"Команды удалены."},"scopes":{"default":{"label":"По умолчанию","hint":"Используется, если к пользователю не подходит более узкая область."},"all_private_chats":{"label":"Все личные чаты","hint":"Все личные чаты с ботом."},"all_group_chats":{"label":"Все группы","hint":"Все группы и супергруппы."},"all_chat_administrators":{"label":"Админы всех групп","hint":"Администраторы всех групп и супергрупп."},"chat":{"label":"Конкретный чат","hint":"Один чат по ID или @username (каналы не поддерживаются)."},"chat_administrators":{"label":"Админы чата","hint":"Администраторы одного конкретного чата."},"chat_member":{"label":"Участник чата","hint":"Один пользователь в одном конкретном чате."}},"menu":{"saved":"Кнопка меню сохранена."},"rights":{"is_anonymous":"Анонимность","can_manage_chat":"Управление чатом (журнал, статистика)","can_delete_messages":"Удаление сообщений","can_manage_video_chats":"Управление видеочатами","can_restrict_members":"Блокировка и ограничения","can_promote_members":"Назначение администраторов","can_change_info":"Изменение информации о чате","can_invite_users":"Приглашение по ссылке","can_post_stories":"Публикация историй","can_edit_stories":"Редактирование чужих историй","can_delete_stories":"Удаление чужих историй","can_send_welcome_messages":"Приветственные сообщения","can_post_messages":"Публикация сообщений","can_edit_messages":"Редактирование чужих сообщений","can_manage_direct_messages":"Личные сообщения канала","can_pin_messages":"Закрепление сообщений","can_manage_topics":"Управление темами","can_manage_tags":"Редактирование тегов участников","saved":"Права по умолчанию сохранены.","clearConfirm":"Сбросить права администратора по умолчанию?","cleared":"Права по умолчанию сброшены."},"dev":{"empty":"Пока пусто.","request":"Запрос","response":"Ответ"},"settings":{"saved":"Настройки сохранены.","noChanges":"Нет изменений.","inline":"Inline-режим","inlinePlaceholder":"Плейсхолдер inline-запросов","inlinePlaceholderHint":"Показывается после имени бота в inline-режиме. Пусто = плейсхолдер по умолчанию.","feedbackDenominator":"Доля выбранных inline-результатов","feedbackDenominatorHint":"Бот получает 1 из N выбранных результатов. 0 = не получать.","privacy":"Приватность и группы","commWithBots":"Общение с другими ботами","topics":"Темы форума","callback":"Callback-запросы","callbackMode":"Режим callback-запросов","callbackModeHint":"Как доставляются callback-запросы от кнопок в сообщениях бота.","keepCurrent":"Не менять","enable":"Включить","disable":"Выключить"}}</script>
+</main>
+<script>(()=>{var _n=Object.defineProperty;var C=(e,t,n)=>()=>{if(n)throw n[0];try{return e&&(t=e(e=0)),t}catch(o){throw n=[o],o}};var z=(e,t)=>{for(var n in t)_n(e,n,{get:t[n],enumerable:!0})};function Ye(e){let t=e?"channels":"groups";return yn.filter(n=>n.target==="both"||n.target===t)}var F,se,po,mo,yn,Qe,Ce,H,$,Xe,M=C(()=>{F="https://api.telegram.org",se=[{id:"messages",types:[{type:"message"},{type:"edited_message"},{type:"channel_post"},{type:"edited_channel_post"},{type:"guest_message"}]},{id:"interactions",types:[{type:"callback_query"},{type:"inline_query"},{type:"chosen_inline_result"},{type:"message_reaction",optIn:!0},{type:"message_reaction_count",optIn:!0},{type:"stopped_message_generation"},{type:"widget_query"},{type:"shared_widget_query"}]},{id:"members",types:[{type:"my_chat_member"},{type:"chat_member",optIn:!0},{type:"chat_join_request"},{type:"chat_boost"},{type:"removed_chat_boost"}]},{id:"payments",types:[{type:"shipping_query"},{type:"pre_checkout_query"},{type:"purchased_paid_media"},{type:"subscription"}]},{id:"business",types:[{type:"business_connection"},{type:"business_message"},{type:"edited_business_message"},{type:"deleted_business_messages"}]},{id:"other",types:[{type:"poll"},{type:"poll_answer"},{type:"managed_bot"}]}],po=se.flatMap(e=>e.types.map(t=>t.type)),mo=se.flatMap(e=>e.types.filter(t=>t.optIn).map(t=>t.type)),yn=[{key:"is_anonymous",target:"both"},{key:"can_manage_chat",target:"both"},{key:"can_delete_messages",target:"both"},{key:"can_manage_video_chats",target:"both"},{key:"can_restrict_members",target:"both"},{key:"can_promote_members",target:"both"},{key:"can_change_info",target:"both"},{key:"can_invite_users",target:"both"},{key:"can_post_stories",target:"both"},{key:"can_edit_stories",target:"both"},{key:"can_delete_stories",target:"both"},{key:"can_send_welcome_messages",target:"both"},{key:"can_post_messages",target:"channels"},{key:"can_edit_messages",target:"channels"},{key:"can_manage_direct_messages",target:"channels"},{key:"can_pin_messages",target:"groups"},{key:"can_manage_topics",target:"groups"},{key:"can_manage_tags",target:"groups"}];Qe=["can_join_groups","can_read_all_group_messages","supports_inline_queries","can_connect_to_business","has_main_web_app","has_topics_enabled","allows_users_to_create_topics","supports_guest_queries","supports_join_request_queries","can_manage_bots","needs_inline_query_location","has_topic_sidebar"],Ce=[{type:"default"},{type:"all_private_chats"},{type:"all_group_chats"},{type:"all_chat_administrators"},{type:"chat",chatId:!0},{type:"chat_administrators",chatId:!0},{type:"chat_member",chatId:!0,userId:!0}],H=[["ar","\u0627\u0644\u0639\u0631\u0628\u064A\u0629"],["be","\u0411\u0435\u043B\u0430\u0440\u0443\u0441\u043A\u0430\u044F"],["bn","\u09AC\u09BE\u0982\u09B2\u09BE"],["cs","\u010Ce\u0161tina"],["de","Deutsch"],["en","English"],["es","Espa\xF1ol"],["fa","\u0641\u0627\u0631\u0633\u06CC"],["fr","Fran\xE7ais"],["he","\u05E2\u05D1\u05E8\u05D9\u05EA"],["hi","\u0939\u093F\u0928\u094D\u0926\u0940"],["id","Bahasa Indonesia"],["it","Italiano"],["ja","\u65E5\u672C\u8A9E"],["kk","\u049A\u0430\u0437\u0430\u049B"],["ko","\uD55C\uAD6D\uC5B4"],["ms","Bahasa Melayu"],["nl","Nederlands"],["pl","Polski"],["pt","Portugu\xEAs"],["ro","Rom\xE2n\u0103"],["ru","\u0420\u0443\u0441\u0441\u043A\u0438\u0439"],["sr","\u0421\u0440\u043F\u0441\u043A\u0438"],["sv","Svenska"],["th","\u0E44\u0E17\u0E22"],["tr","T\xFCrk\xE7e"],["uk","\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0430"],["uz","O\u02BBzbek"],["vi","Ti\u1EBFng Vi\u1EC7t"],["zh","\u4E2D\u6587"]],$={name:64,shortDescription:120,description:512,commands:100,commandName:32,commandDescription:256,secretToken:256,maxConnectionsMin:1,maxConnectionsMax:100},Xe=[443,80,88,8443]});function vn(e,t){et=e,ie=t}function tt(){let e=document.getElementById("i18n-data");vn(e?JSON.parse(e.textContent):{},document.documentElement.lang||"en")}function nt(e){return e.split(".").reduce((t,n)=>t?.[n],et)}function Se(e,t){return e.replace(/\{(\w+)\}/g,(n,o)=>o in t?String(t[o]):n)}function i(e,t){let n=nt(e);return typeof n!="string"?e:t?Se(n,t):n}function ce(e,t,n){let o=nt(e);if(o==null)return e;let a={...n,n:t,count:t};if(typeof o=="string")return Se(o,a);if(typeof o!="object")return e;let c;try{c=new Intl.PluralRules(ie).select(t)}catch{c="other"}let d=o[c]??o.other??o.one;return typeof d=="string"?Se(d,a):e}function Ae(e){return new Intl.DateTimeFormat(ie,{dateStyle:"medium",timeStyle:"medium"}).format(new Date(e*1e3))}function Le(e,t=Date.now()){let n=Math.round(e-t/1e3),o=Math.abs(n),a=new Intl.RelativeTimeFormat(ie,{numeric:"auto"});return o<60?a.format(n,"second"):o<3600?a.format(Math.round(n/60),"minute"):o<86400?a.format(Math.round(n/3600),"hour"):a.format(Math.round(n/86400),"day")}function ot(e){return e<60?i("time.seconds",{n:e}):e<3600?i("time.minutes",{n:Math.ceil(e/60)}):i("time.hours",{n:Math.round(e/3600*10)/10})}var et,ie,D=C(()=>{et={},ie="en"});function le(e){try{return new URL(e)}catch{return null}}function rt(e){return wn.test(e.trim())?null:"token_format"}function V(e){return e.trim().replace(/\/+$/,"")}function at(e){let t=le(V(e));return!t||t.username||t.password?"url_invalid":t.protocol==="https:"||t.protocol==="http:"&&En.has(t.hostname)?null:"url_https"}function st(e){let t=le(e.trim());if(!t)return"url_invalid";if(t.protocol!=="https:")return"url_https";let n=t.port===""?443:Number(t.port);return Xe.includes(n)?null:"url_port"}function it(e){let t=le(e.trim());return t?t.protocol==="https:"?null:"url_https":"url_invalid"}function Te(e){return e===""?null:e.length>$.secretToken||!kn.test(e)?"secret_format":null}function ct(e=48,t=globalThis.crypto){let n=new Uint8Array(e);return t.getRandomValues(n),Array.from(n,o=>xn[o&63]).join("")}function lt(e){let t=e.trim();if(t==="")return null;let n=t.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);return n?n.slice(1).every(o=>Number(o)<=255&&String(Number(o))===o)?null:"ip_format":t.includes(":")&&le(`http://[${t}]/`)?null:"ip_format"}function dt(e){let t=Number(e);return!Number.isInteger(t)||t<$.maxConnectionsMin||t>$.maxConnectionsMax?"max_connections":null}function ut(e){let t=e.trim();return/^-?\d{1,20}$/.test(t)||/^@[A-Za-z][A-Za-z0-9_]{3,31}$/.test(t)?null:"chat_id"}function de(e){return/^\d{1,20}$/.test(e.trim())?null:"user_id"}function pt(e,t){return[...e].length>t?"too_long":null}function ue(e,{maxBytes:t,extensions:n=[]}={}){return e?e.size>t?"file_size":n.length&&!n.some(o=>e.name.toLowerCase().endsWith(o))?"file_type":null:"file_required"}function mt(e){let t=e.trim();return/^-?\d+$/.test(t)?Number(t):t}var wn,kn,xn,En,U=C(()=>{M();wn=/^\d{3,20}:[A-Za-z0-9_-]{30,}$/,kn=/^[A-Za-z0-9_-]+$/,xn="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-",En=new Set(["localhost","127.0.0.1","[::1]"])});function pe(e){return typeof e=="string"?e:typeof e=="number"||typeof e=="boolean"?String(e):JSON.stringify(e)}function $n(e={},t={}){let n=Object.entries(e).filter(([,c])=>c!=null),o=Object.entries(t).filter(([,c])=>c);if(o.length===0){let c=new URLSearchParams;for(let[d,y]of n)c.append(d,pe(y));return c}let a=new FormData;for(let[c,d]of n)a.append(c,pe(d));for(let[c,d]of o)a.append(c,d,d.name);return a}function ft({token:e,baseUrl:t=F,timeout:n=2e4,onLog:o=()=>{}}){let a=V(t);async function c(l,m={},f={}){let p=performance.now(),v=new AbortController,g=setTimeout(()=>v.abort(),n),E=null,P=null;try{let k=await fetch(`${a}/bot${e}/${l}`,{method:"POST",body:$n(m,f),signal:v.signal,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"});if(E=await k.json().catch(()=>null),!E)throw new B(l,{code:k.status,description:`HTTP ${k.status}`});if(!E.ok)throw new B(l,{code:E.error_code,description:E.description,retryAfter:E.parameters?.retry_after??null});return E.result}catch(k){throw P=k instanceof B?k:new B(l,{network:!0,timeout:k.name==="AbortError",description:k.name==="AbortError"?"Timeout":k.message}),P}finally{clearTimeout(g),o({time:new Date,method:l,params:m,files:Object.entries(f).filter(([,k])=>k).map(([k,te])=>`${k}: ${te.name}`),ok:!P,error:P,response:E,duration:Math.round(performance.now()-p)})}}let d=l=>`${a}/file/bot${e}/${l}`,y=a===F;async function u(l){if(y)throw new B("getFile",{network:!0,description:"Files are not CORS-enabled"});let m=new AbortController,f=setTimeout(()=>m.abort(),n);try{let p=await fetch(d(l),{credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",signal:m.signal});if(!p.ok)throw new B("getFile",{code:p.status,description:`HTTP ${p.status}`});return await p.blob()}catch(p){throw p instanceof B?p:new B("getFile",{network:!0,timeout:p.name==="AbortError",description:p.name==="AbortError"?"Timeout":p.message})}finally{clearTimeout(f)}}return{call:c,fetchFile:u,fileUrl:d,baseUrl:a}}var B,Me=C(()=>{M();U();B=class extends Error{constructor(t,{code:n=0,description:o="",retryAfter:a=null,network:c=!1,timeout:d=!1}={}){super(o||"Request failed"),this.name="TelegramApiError",this.method=t,this.code=n,this.description=o,this.retryAfter=a,this.network=c,this.timeout=d}}});function bt(e,t={},{baseUrl:n=F,files:o={}}={}){let c=[`curl -X POST "${Cn(V(n))}/bot$BOT_TOKEN/${e}"`];for(let[d,y]of Object.entries(t))if(y!=null){if(d in ht){c.push(`--form-string "${d}=$${ht[d]}"`);continue}c.push(`--form-string ${gt(`${d}=${pe(y)}`)}`)}for(let[d,y]of Object.entries(o))y&&c.push(`-F ${gt(`${d}=@${y.name??y}`)}`);return c.join(` \\
+  `)}var ht,gt,Cn,_t=C(()=>{M();Me();U();ht={secret_token:"WEBHOOK_SECRET"},gt=e=>`'${String(e).replace(/'/g,"'\\''")}'`,Cn=e=>String(e).replace(/["$`\\]/g,"\\$&")});function s(e,t={},...n){let o=document.createElement(e);for(let[a,c]of Object.entries(t))c==null||c===!1||(a==="class"?o.className=c:a==="text"?o.textContent=c:a==="dataset"?Object.assign(o.dataset,c):a.startsWith("on")?o.addEventListener(a.slice(2),c):c===!0?o.setAttribute(a,""):o.setAttribute(a,c));for(let a of n.flat())a==null||a===!1||o.append(a instanceof Node?a:document.createTextNode(String(a)));return o}function h(e,t="success",n=5e3){let o=r("#toast-region");if(!o)return;let a=s("div",{class:`toast toast-${t}`,role:t==="error"?"alert":"status"},e);for(o.append(a);o.children.length>3;)o.firstElementChild.remove();setTimeout(()=>a.remove(),t==="error"?n*2:n)}function N(e){return e?e.network?i(e.timeout?"errors.timeout":"errors.network"):e.code===401||e.code===404?i("errors.unauthorized"):e.code===429?i("errors.flood",{time:ot(e.retryAfter??0)}):i("errors.telegram",{description:e.description||e.message}):""}function b(e){h(N(e),"error")}async function w(e,t){if(!e)return t();e.disabled=!0,e.classList.add("is-busy"),e.setAttribute("aria-busy","true");try{return await t()}finally{e.disabled=!1,e.classList.remove("is-busy"),e.removeAttribute("aria-busy")}}async function G(e){try{await navigator.clipboard.writeText(e),h(i("common.copied"),"success",2e3)}catch{h(i("common.copyFailed"),"error")}}function An(e){let t=yt.get(e);return t||(t=`${e.id||`field-${++Sn}`}-error`,yt.set(e,t)),t}function Ln(e,t){let n=e.closest(".field")??e.parentElement;if(!n)return;let o=An(e),a=new Set((e.getAttribute("aria-describedby")??"").split(/\s+/).filter(Boolean)),c=n.querySelector(".field-error");if(!t){e.removeAttribute("aria-invalid"),a.delete(o),a.size?e.setAttribute("aria-describedby",[...a].join(" ")):e.removeAttribute("aria-describedby"),c?.remove();return}e.setAttribute("aria-invalid","true");let d=c??s("p",{class:"field-error",role:"alert"});c||n.append(d),d.id=o,d.textContent=t,a.add(o),e.setAttribute("aria-describedby",[...a].join(" "))}function A(e){let t=null;for(let[n,o,a]of e)Ln(n,o?i(`validation.${o}`,a):null),o&&!t&&(t=n);return t?.focus(),!t}function me(e){let t=JSON.stringify(e,null,2);return s("div",{class:"code-wrap"},s("pre",{class:"code"},s("code",{text:t})),s("button",{type:"button",class:"btn btn-ghost btn-sm code-copy",onclick:()=>G(t)},i("common.copy")))}function L(e,t,n){let o=e.querySelector(".curl-box"),a=[t].flat().filter(Boolean);if(a.length===0){o.hidden=!0;return}let c=a.map(d=>bt(d.method,d.params,{baseUrl:n,files:d.files})).join(`
+
+`);o.replaceChildren(s("p",{class:"hint"},i("common.curlHint")),s("div",{class:"code-wrap"},s("pre",{class:"code"},s("code",{text:c})),s("button",{type:"button",class:"btn btn-ghost btn-sm code-copy",onclick:()=>G(c)},i("common.copy")))),o.hidden=!1}function vt(e=document){for(let t of x("[data-counter]",e)){let n=document.getElementById(t.dataset.counter);if(!n)return;let o=Number(t.dataset.max),a=()=>{let c=[...n.value].length;t.textContent=`${c}/${o}`,t.classList.toggle("over",c>o)};n.addEventListener("input",a),n.updateCounter=a,a()}}function fe(e,t){e.value=t??"",e.updateCounter?.()}function K(e,t="neutral"){return s("span",{class:`badge badge-${t}`},e)}function q(e){return window.confirm(e)}function I(e){return r(`input[name="${e}"]:checked`)?.value}function he(e,t){let n=r(`input[name="${e}"][value="${t}"]`);n&&(n.checked=!0,n.dispatchEvent(new Event("change",{bubbles:!0})))}var r,x,yt,Sn,R=C(()=>{D();_t();r=(e,t=document)=>t.querySelector(e),x=(e,t=document)=>[...t.querySelectorAll(e)];yt=new WeakMap,Sn=0});var Mt={};z(Mt,{default:()=>Rn,webhookErrorHint:()=>Tt});function Tt(e=""){let t=Mn.find(([n])=>n.test(e));return t?t[1]:null}function Y(e,t,n=""){return s("div",{class:`stat ${n}`},s("span",{class:"stat-label"},e),s("span",{class:"stat-value"},t))}function In(e){let t=[];e.url||t.push(s("div",{class:"alert alert-info"},i("webhook.notSet")));let n=e.url?s("span",{class:"url-value"},s("code",{text:e.url}),s("button",{type:"button",class:"link-btn",onclick:()=>G(e.url)},i("common.copy"))):i("webhook.none"),o=e.allowed_updates?.length?s("span",{class:"chips"},e.allowed_updates.map(a=>s("code",{class:"chip"},a))):i("webhook.updatesDefaultShort");if(t.push(s("div",{class:"stats"},Y(i("webhook.statUrl"),n,"stat-wide"),Y(i("webhook.statPending"),String(e.pending_update_count??0),e.pending_update_count>0?"stat-warn":""),Y(i("webhook.statMax"),String(e.max_connections??(e.url?40:"\u2014"))),Y(i("webhook.statIp"),e.ip_address||"\u2014"),Y(i("webhook.statCert"),e.has_custom_certificate?i("common.yes"):i("common.no")),Y(i("webhook.statUpdates"),o,"stat-wide"))),e.last_error_date){let a=Tt(e.last_error_message);t.push(s("div",{class:"alert alert-danger"},s("strong",{},i("webhook.lastError"))," ",s("span",{class:"muted-inline"},`${Ae(e.last_error_date)} (${Le(e.last_error_date)})`),s("p",{},s("code",{text:e.last_error_message||"\u2014"})),a?s("p",{class:"small"},`\u{1F4A1} ${i(`webhook.hints.${a}`)}`):null))}e.last_synchronization_error_date&&t.push(s("div",{class:"alert alert-warn"},s("strong",{},i("webhook.syncError"))," ",`${Ae(e.last_synchronization_error_date)} (${Le(e.last_synchronization_error_date)})`,s("p",{class:"small"},i("webhook.syncErrorHint")))),r("#webhook-status").replaceChildren(...t)}function On(){let e=r("#wh-updates"),t=se.map(o=>s("div",{class:"update-group"},s("p",{class:"update-group-title"},i(`updateGroups.${o.id}`)),s("div",{class:"check-grid"},o.types.map(({type:a,optIn:c})=>s("label",{class:"check-card",title:a},s("input",{type:"checkbox",name:"allowed_updates",value:a,"data-opt-in":c?"true":null}),s("span",{},s("code",{},a),c?K(i("webhook.optIn"),"warn"):null,s("small",{},i(`updates.${a}`)))))))),n=s("div",{class:"form-actions compact"},s("button",{type:"button",class:"btn btn-ghost btn-sm",onclick:()=>At(!0)},i("common.selectAll")),s("button",{type:"button",class:"btn btn-ghost btn-sm",onclick:()=>At(!1)},i("common.selectNone")));e.replaceChildren(n,...t)}function At(e){for(let t of x('#wh-updates input[name="allowed_updates"]'))t.checked=e}function Dn(e){if(r(`#wh-updates input[value="${CSS.escape(e)}"]`))return;r("#wh-updates .update-group:last-child .check-grid").append(s("label",{class:"check-card",title:e},s("input",{type:"checkbox",name:"allowed_updates",value:e}),s("span",{},s("code",{},e))))}function Re(e){r("#wh-url").value=e.url||"",r("#wh-max").value=e.max_connections||40;let t=e.allowed_updates??[];t.forEach(Dn);for(let n of x('#wh-updates input[name="allowed_updates"]'))n.checked=t.length?t.includes(n.value):!n.dataset.optIn;he("wh-updates-mode",t.length?"custom":"default")}function Lt(){let e=r("#wh-url"),t=r("#wh-secret"),n=r("#wh-max"),o=r("#wh-ip"),a=I("wh-updates-mode")==="custom",c=x('#wh-updates input[name="allowed_updates"]:checked').map(u=>u.value),d=r("#wh-cert").files[0]??null;return A([[e,st(e.value)],[t,Te(t.value.trim())],[n,dt(n.value)],[o,lt(o.value)],[r("#wh-cert"),d?ue(d,{maxBytes:1*1024*1024,extensions:[".pem",".crt",".cer",".key"]}):null,{max:1}]])?a&&c.length===0?(h(i("validation.updates_empty"),"error"),null):{method:"setWebhook",params:{url:e.value.trim(),max_connections:Number(n.value),ip_address:o.value.trim()||void 0,secret_token:t.value.trim()||void 0,allowed_updates:a?c:[],drop_pending_updates:r("#wh-drop").checked||void 0},files:d?{certificate:d}:{}}:null}async function ne(){let e=await j.api.call("getWebhookInfo");return j.setWebhook(e),In(e),e}function Bn(){let e=r("#webhook-form");r("#wh-secret-generate").addEventListener("click",()=>{r("#wh-secret").value=ct(),h(i("webhook.secretGenerated"),"info")});for(let t of x('input[name="wh-updates-mode"]'))t.addEventListener("change",()=>{r("#wh-updates").hidden=I("wh-updates-mode")!=="custom"});r("[data-curl]",e).addEventListener("click",()=>L(e,Lt(),j.api.baseUrl)),e.addEventListener("submit",async t=>{t.preventDefault();let n=Lt();n&&await w(t.submitter,async()=>{try{await j.api.call(n.method,n.params,n.files),h(i("webhook.saved")),n.params.secret_token&&(r("#drop-secret").value=n.params.secret_token),r("#wh-drop").checked=!1;let o=await ne();Re(o)}catch(o){b(o)}})}),r("#drop-form").addEventListener("submit",async t=>{t.preventDefault();let n=j.webhook;if(!n?.url){h(i("webhook.noWebhook"),"error");return}let o=r("#drop-secret");A([[o,Te(o.value.trim())]])&&q(ce("webhook.dropConfirm",n.pending_update_count??0))&&await w(t.submitter,async()=>{try{await j.api.call("setWebhook",{url:n.url,max_connections:n.max_connections,secret_token:o.value.trim()||void 0,drop_pending_updates:!0}),h(i("webhook.dropped")),await ne()}catch(a){b(a)}})}),r("#delete-webhook-form").addEventListener("submit",async t=>{t.preventDefault(),q(i("webhook.deleteConfirm"))&&await w(t.submitter,async()=>{try{await j.api.call("deleteWebhook",{drop_pending_updates:r("#delete-drop").checked||void 0}),h(i("webhook.deleted"));let n=await ne();Re(n)}catch(n){b(n)}})}),r("#webhook-refresh").addEventListener("click",t=>w(t.currentTarget,async()=>{try{await ne()}catch(n){b(n)}}))}var Mn,j,Rn,It=C(()=>{D();M();U();R();Mn=[[/ssl|certificate|tls/i,"ssl"],[/resolve host|name or service not known|no address associated/i,"dns"],[/connection refused/i,"refused"],[/timed out|timeout/i,"timeout"],[/wrong response from the webhook: 3\d\d/i,"http3xx"],[/wrong response from the webhook: 4\d\d/i,"http4xx"],[/wrong response from the webhook: 5\d\d/i,"http5xx"]];Rn={id:"webhook",init(e){j=e,On(),Bn()},async load(){let e=await ne();Re(e)}}});var Bt={};z(Bt,{default:()=>Un});async function Dt(){let e={language_code:qe()||void 0},[t,n,o]=await Promise.all([S.api.call("getMyName",e),S.api.call("getMyShortDescription",e),S.api.call("getMyDescription",e)]);be={name:t.name??"",short:n.short_description??"",description:o.description??""};for(let a of Pe)fe(r(`#${a.input}`),be[a.key]);S.localizations?.refresh("profile",{})}function Ot(){return A(Pe.map(t=>{let n=r(`#${t.input}`);return[n,pt(n.value,t.max),{max:t.max}]}))?Pe.filter(t=>r(`#${t.input}`).value!==be[t.key]).map(t=>({field:t,method:t.method,params:{[t.param]:r(`#${t.input}`).value,language_code:qe()||void 0}})):null}function Pn(){let e=r("#profile-form");r("#profile-lang").addEventListener("change",()=>Dt().catch(b)),r("[data-curl]",e).addEventListener("click",()=>{let t=Ot();t&&t.length===0&&h(i("profile.noChanges"),"info"),L(e,t??[],S.api.baseUrl)}),e.addEventListener("submit",async t=>{t.preventDefault();let n=Ot();if(n){if(n.length===0){h(i("profile.noChanges"),"info");return}await w(t.submitter,async()=>{let o=[];for(let a of n)try{await S.api.call(a.method,a.params),be[a.field.key]=a.params[a.field.param]}catch(c){o.push(`${i(`profile.fields.${a.field.key}`)}: ${N(c)}`)}if(o.length===0?h(i("profile.saved")):h(o.join(`
+`),"error"),n.some(a=>a.field.key==="name")&&!qe())try{S.me=await S.api.call("getMe"),r("#bot-name").textContent=S.me.first_name}catch{}})}})}function qn(){let e=r("#photo-form"),t=r("#photo-file");for(let n of x('input[name="photo-type"]'))n.addEventListener("change",()=>{let o=I("photo-type")==="animated";r("#photo-frame-field").hidden=!o,r("#photo-hint-static").hidden=o,r("#photo-hint-animated").hidden=!o,t.accept=o?"video/mp4":"image/jpeg,image/png"});e.addEventListener("submit",async n=>{n.preventDefault();let o=t.files[0],a=I("photo-type")==="animated",c=o?ue(o,{maxBytes:10*1024*1024,extensions:a?[".mp4"]:[".jpg",".jpeg",".png"]}):"file_required";if(!A([[t,c,{max:10}]]))return;let d=a?{type:"animated",animation:"attach://profile_photo",main_frame_timestamp:Number(r("#photo-frame").value)||0}:{type:"static",photo:"attach://profile_photo"};await w(n.submitter,async()=>{try{await S.api.call("setMyProfilePhoto",{photo:d},{profile_photo:o}),h(i("photo.saved")),t.value="",S.loadAvatar()}catch(y){b(y)}})}),r("#photo-remove").addEventListener("click",n=>{q(i("photo.removeConfirm"))&&w(n.currentTarget,async()=>{try{await S.api.call("removeMyProfilePhoto"),h(i("photo.removed")),S.loadAvatar()}catch(o){b(o)}})})}var S,be,Pe,qe,Un,Rt=C(()=>{D();M();U();R();be={name:"",short:"",description:""},Pe=[{key:"name",input:"profile-name",method:"setMyName",param:"name",max:$.name},{key:"short",input:"profile-short",method:"setMyShortDescription",param:"short_description",max:$.shortDescription},{key:"description",input:"profile-description",method:"setMyDescription",param:"description",max:$.description}],qe=()=>r("#profile-lang").value;Un={id:"profile",init(e){S=e,Pn(),qn()},load:Dt}});function Pt(e){let t=[],n=[],o=new Set;return e.split(/\r?\n/).forEach((a,c)=>{let d=a.trim(),y=c+1;if(d===""||d.startsWith("#"))return;let u=d.match(jn)??d.match(zn);if(!u){n.push({line:y,code:"cmd_format"});return}let l=d.slice(0,u.index).trim().replace(/^\//,"").toLowerCase(),m=d.slice(u.index+u[0].length).trim(),f=!1;if(m.toLowerCase().endsWith(Ue)&&(f=!0,m=m.slice(0,-Ue.length).trim()),!l||l.length>$.commandName||!Nn.test(l)){n.push({line:y,code:"cmd_name",value:l});return}let p=[...m].length;if(p<1||p>$.commandDescription){n.push({line:y,code:"cmd_description",value:l});return}if(o.has(l)){n.push({line:y,code:"cmd_duplicate",value:l});return}o.add(l);let v={command:l,description:m};f&&(v.is_ephemeral=!0),t.push(v)}),t.length>$.commands&&n.push({line:0,code:"cmd_limit"}),{commands:t,errors:n}}function qt(e){return e.map(t=>`${t.command} - ${t.description}${t.is_ephemeral?` ${Ue}`:""}`).join(`
+`)}var Ue,Nn,jn,zn,Ut=C(()=>{M();Ue="[ephemeral]",Nn=/^[a-z0-9_]+$/,jn=/\s+[-–—]\s+/,zn=/\s*[-–—]\s*/});var zt={};z(zt,{default:()=>Hn});function Ne(){let e=jt(),t=r("#cmd-chat-id"),n=r("#cmd-user-id");if(!A([[t,e.chatId?ut(t.value):null],[n,e.userId?de(n.value):null]]))return null;let a={type:e.type};return e.chatId&&(a.chat_id=mt(t.value)),e.userId&&(a.user_id=Number(n.value.trim())),{scope:e.type==="default"?void 0:a,language_code:r("#cmd-lang").value||void 0}}function oe(){let{commands:e,errors:t}=Pt(r("#cmd-text").value);return r("#cmd-count").textContent=`${e.length}/${$.commands}`,r("#cmd-count").classList.toggle("over",e.length>$.commands),r("#cmd-errors").replaceChildren(...t.map(n=>s("li",{},n.line?`${i("commands.line",{n:n.line})}: `:"",i(`validation.${n.code}`,{value:n.value??"",max:$.commandName})))),{commands:e,errors:t}}function Fn(){let e=jt();r("#cmd-chat-field").hidden=!e.chatId,r("#cmd-user-field").hidden=!e.userId,r("#cmd-scope-hint").textContent=i(`scopes.${e.type}.hint`),e.chatId||_e().catch(b)}async function _e(){let e=Ne();if(!e)return;let t=await Q.api.call("getMyCommands",e);r("#cmd-text").value=qt(t),oe(),Q.localizations?.refresh("commands",e)}function Nt(){let e=Ne();if(!e)return null;let{commands:t,errors:n}=oe();return n.length?(r("#cmd-text").focus(),null):{method:"setMyCommands",params:{commands:t,...e}}}var Q,jt,Hn,Ft=C(()=>{D();M();Ut();U();R();jt=()=>Ce.find(e=>e.type===r("#cmd-scope").value);Hn={id:"commands",init(e){Q=e;let t=r("#commands-form");r("#cmd-scope").replaceChildren(...Ce.map(n=>s("option",{value:n.type},`${i(`scopes.${n.type}.label`)} (${n.type})`))),r("#cmd-scope").addEventListener("change",Fn),r("#cmd-lang").addEventListener("change",()=>_e().catch(b)),r("#cmd-text").addEventListener("input",oe),r("#cmd-scope-hint").textContent=i("scopes.default.hint"),oe(),r("#cmd-load").addEventListener("click",n=>w(n.currentTarget,()=>_e().catch(b))),r("[data-curl]",t).addEventListener("click",()=>L(t,Nt(),Q.api.baseUrl)),t.addEventListener("submit",async n=>{n.preventDefault();let o=Nt();o&&await w(n.submitter,async()=>{try{await Q.api.call(o.method,o.params),h(ce("commands.saved",o.params.commands.length))}catch(a){b(a)}})}),r("#cmd-delete").addEventListener("click",n=>{let o=Ne();!o||!q(i("commands.deleteConfirm"))||w(n.currentTarget,async()=>{try{await Q.api.call("deleteMyCommands",o),r("#cmd-text").value="",oe(),h(i("commands.deleted"))}catch(a){b(a)}})})},load:_e}});var Gt={};z(Gt,{default:()=>Vn});function Wt(){let e=r("#menu-chat-id"),t=e.value.trim();return A([[e,t?de(t):null]])?{chat_id:t?Number(t):void 0}:null}async function Ht(){let e=Wt();if(!e)return;let t=await ye.api.call("getChatMenuButton",e);he("menu-type",t.type),r("#menu-text").value=t.text??"",r("#menu-url").value=t.web_app?.url??""}function Vt(){let e=Wt();if(!e)return null;let t=I("menu-type");if(t!=="web_app")return{method:"setChatMenuButton",params:{...e,menu_button:{type:t}}};let n=r("#menu-text"),o=r("#menu-url");return A([[n,n.value.trim()?null:"required"],[o,it(o.value)]])?{method:"setChatMenuButton",params:{...e,menu_button:{type:t,text:n.value.trim(),web_app:{url:o.value.trim()}}}}:null}var ye,Vn,Kt=C(()=>{D();U();R();Vn={id:"menu",init(e){ye=e;let t=r("#menu-form");for(let n of x('input[name="menu-type"]'))n.addEventListener("change",()=>{r("#menu-webapp-fields").hidden=I("menu-type")!=="web_app"});r("#menu-load").addEventListener("click",n=>w(n.currentTarget,()=>Ht().catch(b))),r("[data-curl]",t).addEventListener("click",()=>L(t,Vt(),ye.api.baseUrl)),t.addEventListener("submit",async n=>{n.preventDefault();let o=Vt();o&&await w(n.submitter,async()=>{try{await ye.api.call(o.method,o.params),h(i("menu.saved"))}catch(a){b(a)}})})},load:Ht}});var Qt={};z(Qt,{default:()=>Wn});function Yt(e={}){r("#rights-grid").replaceChildren(...Ye(ve()).map(({key:t})=>s("label",{class:"check-card",title:t},s("input",{type:"checkbox",name:"right",value:t,checked:!!e[t]}),s("span",{},i(`rights.${t}`),s("small",{},s("code",{},t))))))}async function je(){let e=await re.api.call("getMyDefaultAdministratorRights",{for_channels:ve()||void 0});Yt(e)}function Jt(){return{method:"setMyDefaultAdministratorRights",params:{rights:Object.fromEntries(x('#rights-grid input[name="right"]').map(t=>[t.value,t.checked])),for_channels:ve()||void 0}}}function Zt(e){for(let t of x('#rights-grid input[name="right"]'))t.checked=e}var re,ve,Wn,Xt=C(()=>{D();M();R();ve=()=>I("rights-target")==="channels";Wn={id:"rights",init(e){re=e;let t=r("#rights-form");Yt();for(let n of x('input[name="rights-target"]'))n.addEventListener("change",()=>je().catch(b));r("#rights-all").addEventListener("click",()=>Zt(!0)),r("#rights-none").addEventListener("click",()=>Zt(!1)),r("[data-curl]",t).addEventListener("click",()=>L(t,Jt(),re.api.baseUrl)),t.addEventListener("submit",async n=>{n.preventDefault();let o=Jt();await w(n.submitter,async()=>{try{await re.api.call(o.method,o.params),h(i("rights.saved"))}catch(a){b(a)}})}),r("#rights-clear").addEventListener("click",n=>{q(i("rights.clearConfirm"))&&w(n.currentTarget,async()=>{try{await re.api.call("setMyDefaultAdministratorRights",{for_channels:ve()||void 0}),h(i("rights.cleared")),await je()}catch(o){b(o)}})})},load:je}});var an={};z(an,{default:()=>Kn});function ze(e){return s("label",{class:"check-card",title:e},s("input",{type:"checkbox",id:`set-${e}`,name:e}),s("span",{},i(`me.${e}`),s("small",{},s("code",{},e))))}function Fe(e,t){return s("select",{id:e},t.map(n=>s("option",{value:n.value},n.label)))}function we(e,t,n,o){let a=[s("label",{for:e},i(t)),n];return o&&a.push(s("p",{class:"hint"},i(o))),s("div",{class:"field"},...a)}function Gn(){r("#settings-fields").replaceChildren(s("h3",{},i("settings.inline")),s("div",{class:"check-grid"},nn.map(ze)),we("set-inline_query_placeholder","settings.inlinePlaceholder",s("input",{id:"set-inline_query_placeholder",type:"text",spellcheck:"false"}),"settings.inlinePlaceholderHint"),we("set-inline_feedback_share_denominator","settings.feedbackDenominator",Fe("set-inline_feedback_share_denominator",[{value:"",label:i("settings.keepCurrent")},{value:"0",label:"0"},{value:"1",label:"1"},{value:"10",label:"10"},{value:"100",label:"100"},{value:"1000",label:"1000"}]),"settings.feedbackDenominatorHint"),s("h3",{},i("settings.privacy")),s("div",{class:"check-grid"},on.map(ze)),we("set-can_communicate_with_bots","settings.commWithBots",Fe("set-can_communicate_with_bots",[{value:"",label:i("settings.keepCurrent")},{value:"true",label:i("settings.enable")},{value:"false",label:i("settings.disable")}])),s("h3",{},i("settings.topics")),s("div",{class:"check-grid"},rn.map(ze)),s("h3",{},i("settings.callback")),we("set-callback_query_mode","settings.callbackMode",Fe("set-callback_query_mode",[{value:"",label:i("settings.keepCurrent")},{value:"default",label:"default"},{value:"auto",label:"auto"},{value:"inline",label:"inline"}]),"settings.callbackModeHint"))}async function en(){ae={placeholder:W.me.inline_query_placeholder??"",...Object.fromEntries(He.map(e=>[e,!!W.me[e]]))};for(let e of He)r(`#set-${e}`).checked=ae[e];fe(r("#set-inline_query_placeholder"),ae.placeholder);for(let e of["inline_feedback_share_denominator","can_communicate_with_bots","callback_query_mode"])r(`#set-${e}`).value=""}function tn(){let e={};for(let c of He){let d=r(`#set-${c}`).checked;d!==ae[c]&&(e[c]=d)}let t=r("#set-inline_query_placeholder").value;t!==ae.placeholder&&(e.inline_query_placeholder=t);let n=r("#set-inline_feedback_share_denominator").value;n!==""&&(e.inline_feedback_share_denominator=Number(n));let o=r("#set-can_communicate_with_bots").value;o!==""&&(e.can_communicate_with_bots=o==="true");let a=r("#set-callback_query_mode").value;return a!==""&&(e.callback_query_mode=a),e}var W,ae,nn,on,rn,He,Kn,sn=C(()=>{D();R();ae={},nn=["supports_inline_queries","needs_inline_query_location"],on=["can_join_groups","can_read_all_group_messages","can_connect_to_business","can_manage_bots","supports_guest_queries","supports_join_request_queries"],rn=["has_topics_enabled","allows_users_to_create_topics","has_topic_sidebar"],He=[...nn,...on,...rn];Kn={id:"settings",init(e){W=e,Gn();let t=r("#settings-form");r("[data-curl]",t).addEventListener("click",()=>{let n=tn();Object.keys(n).length===0&&h(i("settings.noChanges"),"info"),L(t,Object.keys(n).length?{method:"setMySettings",params:n}:null,W.api.baseUrl)}),t.addEventListener("submit",async n=>{n.preventDefault();let o=tn();if(Object.keys(o).length===0){h(i("settings.noChanges"),"info");return}await w(n.submitter,async()=>{try{await W.api.call("setMySettings",o),h(i("settings.saved")),W.refreshMe&&await W.refreshMe(),await en()}catch(a){b(a)}})})},load:en}});var ln={};z(ln,{default:()=>Qn});function Zn(e){let t={...e};for(let n of Jn)t[n]&&(t[n]="\u2022\u2022\u2022");return t}function cn(){let e=[...X.raw.entries()];if(e.length===0){r("#raw-data").replaceChildren(s("p",{class:"muted"},i("dev.empty")));return}r("#raw-data").replaceChildren(...e.map(([t,n],o)=>s("details",{class:"disclosure",open:o===0},s("summary",{},s("code",{},t)),me(n))))}function Ve(){if(X.log.length===0){r("#request-log").replaceChildren(s("p",{class:"muted"},i("dev.empty")));return}r("#request-log").replaceChildren(...X.log.map(e=>{let t=e.ok?"\u2713":`\u2717 ${e.error?.code||""}`.trim(),n=Zn(e.params);return s("details",{class:`disclosure log-entry ${e.ok?"ok":"failed"}`},s("summary",{},s("span",{class:"log-time"},e.time.toLocaleTimeString()),s("code",{},e.method),s("span",{class:"log-status"},t),s("span",{class:"log-duration"},`${e.duration} ms`)),Object.keys(n).length||e.files.length?[s("p",{class:"small muted"},i("dev.request")),me(e.files.length?{...n,files:e.files}:n)]:null,s("p",{class:"small muted"},i("dev.response")),me(e.response??{error:e.error?.description}))}))}function Yn(){r("#panel-dev").hidden||(cn(),Ve())}var Jn,X,Qn,dn=C(()=>{D();R();Jn=["secret_token"];Qn={id:"dev",alwaysReload:!0,init(e){X=e,X.on("log",Yn),r("#log-clear").addEventListener("click",()=>{X.log.length=0,Ve()})},async load(){cn(),Ve()}}});M();R();var Ie="tbm.private.";function Oe(e){try{return e==="local"?window.localStorage:window.sessionStorage}catch{return null}}function J(e,t="local"){try{return Oe(t)?.getItem(Ie+e)??null}catch{return null}}function Z(e,t,n="local"){try{Oe(n)?.setItem(Ie+e,t)}catch{}}function ge(e,t="local"){try{Oe(t)?.removeItem(Ie+e)}catch{}}function wt(e,t){De(),Z("token",e,t?"local":"session")}function kt(){let e=J("token","session");if(e)return{token:e,remember:!1};let t=J("token","local");return t?{token:t,remember:!0}:null}function De(){ge("token","local"),ge("token","session")}var Ct=e=>`localizations.v1.${e}`;function Tn(e){try{let t=JSON.parse(J(Ct(e)));return t?.version!==1||!Array.isArray(t.codes)||t.codes.some(n=>!H.some(([o])=>o===n))?null:t.codes}catch{return null}}function Be(e){e.hasCache&&Z(Ct(e.key),JSON.stringify({version:1,codes:[...e.codes].sort()}))}var Et=e=>`${e} \u2014 ${H.find(([t])=>t===e)?.[1]??e}`;function $t(e,t){return e==="commands"?t[0].length>0:t.some(n=>Object.values(n).some(o=>typeof o=="string"&&o.length>0))}function St(e){let t=new Map,n=new Map,o="",a=()=>`${e.api?.baseUrl}|${e.me?.id}`,c=(u,l)=>JSON.stringify([a(),u,l.scope??{type:"default"}]);for(let[u,l]of[["profile","profile-lang"],["commands","cmd-lang"]]){let m=r(`#${l}`),f=s("button",{type:"button",class:"btn btn-ghost btn-sm",id:`${l}-add`,"aria-expanded":"false","aria-controls":`${l}-picker`},"\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C"),p=s("select",{id:`${l}-available`,"aria-label":"\u042F\u0437\u044B\u043A \u043D\u043E\u0432\u043E\u0439 \u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438"}),v=s("button",{type:"button",class:"btn btn-secondary btn-sm"},"\u0412\u044B\u0431\u0440\u0430\u0442\u044C"),g=s("button",{type:"button",class:"btn btn-ghost btn-sm"},"\u041E\u0442\u043C\u0435\u043D\u0430"),E=s("div",{id:`${l}-picker`,class:"localization-picker",hidden:!0},p,v,g),P=s("span",{class:"hint localization-status",role:"status","aria-live":"polite"}),k=s("button",{type:"button",class:"btn btn-ghost btn-sm",id:`${l}-refresh`},"\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u044F\u0437\u044B\u043A\u0438"),te=m.parentElement,bn=s("div",{class:"localization-control"},m,f,E,P,k);te.append(bn);let T={kind:u,select:m,choices:p,add:f,picker:E,status:P,refresh:k,context:null,draft:""};t.set(u,T),d(T);let $e=()=>{E.hidden=!0,f.setAttribute("aria-expanded","false")};f.addEventListener("click",()=>{p.replaceChildren(...H.filter(([O])=>!T.context?.codes.has(O)).map(([O])=>s("option",{value:O},Et(O)))),p.options.length&&(E.hidden=!1,f.setAttribute("aria-expanded","true"),p.focus())}),g.addEventListener("click",()=>{$e(),f.focus()}),E.addEventListener("keydown",O=>{O.key==="Escape"&&($e(),f.focus())}),v.addEventListener("click",()=>{T.draft=p.value,d(T,p.value),$e(),m.dispatchEvent(new Event("change",{bubbles:!0})),m.focus()}),m.addEventListener("change",()=>{T.draft&&m.value!==T.draft&&(T.draft="",d(T))}),k.addEventListener("click",()=>{let O=T.context;O&&(O.edited.clear(),y(T,O))})}function d(u,l=u.select.value){let m=[...u.context?.codes??[]].sort();u.draft&&!m.includes(u.draft)&&m.push(u.draft),u.select.replaceChildren(s("option",{value:""},"\u0412\u0441\u0435 \u044F\u0437\u044B\u043A\u0438 (\u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E)"),...m.map(f=>s("option",{value:f},Et(f)+(f===u.draft&&!u.context?.codes.has(f)?" (\u043D\u043E\u0432\u0430\u044F)":"")))),u.select.value=m.includes(l)?l:"",l&&u.select.value!==l&&queueMicrotask(()=>{u.select.value===""&&u.select.dispatchEvent(new Event("change",{bubbles:!0}))}),u.add.disabled=H.every(([f])=>u.context?.codes.has(f))}async function y(u,l){if(l.running)return;l.running=!0,l.complete=!1,u.refresh.disabled=!0;let m=e.api,f=0;try{for(let[p]of H){if(u.context!==l||a()!==l.identity)return;u.status.textContent=`\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u044F\u0437\u044B\u043A\u043E\u0432: ${f}/${H.length}`;let v={...l.params,language_code:p},g=[];for(let E of l.kind==="commands"?["getMyCommands"]:["getMyName","getMyShortDescription","getMyDescription"])g.push(await m.call(E,v));if(u.context!==l||a()!==l.identity)return;l.edited.has(p)||($t(l.kind,g)?l.codes.add(p):l.codes.delete(p)),f++,d(u)}l.complete=!0,l.hasCache=!0,Be(l),u.status.textContent=`\u041D\u0430\u0439\u0434\u0435\u043D\u043E \u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0439: ${l.codes.size}`}catch(p){l.complete=l.hasCache,u.context===l&&(u.status.textContent=`\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u044F\u0437\u044B\u043A\u043E\u0432 \u043D\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0430. ${N(p)}`)}finally{l.running=!1,u.context===l&&(u.refresh.disabled=!1)}}e.localizations={refresh(u,l){o!==a()&&(o=a(),n.clear());let m=t.get(u),f=c(u,l),p=n.get(f);if(!p){let v=Tn(f);p={key:f,kind:u,params:{scope:l.scope},identity:a(),codes:new Set(v??[]),edited:new Set,revisions:new Map,complete:v!==null,hasCache:v!==null,running:!1},n.set(f,p)}m.context!==p&&(m.context=p,m.refresh.disabled=p.running,m.draft="",d(m),m.picker.hidden=!0,m.add.setAttribute("aria-expanded","false")),p.complete?m.status.textContent=`\u041D\u0430\u0439\u0434\u0435\u043D\u043E \u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0439: ${p.codes.size}`:y(m,p)}},e.on("log",()=>{let u=e.log[0];if(!u?.ok)return;let l=["setMyCommands","deleteMyCommands"].includes(u.method),m=["setMyName","setMyShortDescription","setMyDescription"].includes(u.method),f=u.params.language_code;if(!l&&!m||!f)return;let p=l?"commands":"profile",v=t.get(p),g=n.get(c(p,u.params));if(g){if(g.edited.add(f),l)u.method==="setMyCommands"&&u.params.commands.length?g.codes.add(f):g.codes.delete(f),Be(g);else{let E=(g.revisions.get(f)??0)+1;g.revisions.set(f,E);let P=e.api;(async()=>{try{let k=[];for(let te of["getMyName","getMyShortDescription","getMyDescription"])k.push(await P.call(te,{language_code:f}));if(g.revisions.get(f)!==E||a()!==g.identity)return;$t("profile",k)?g.codes.add(f):g.codes.delete(f),Be(g),v.context===g&&(v.draft="",d(v),g.complete&&(v.status.textContent=`\u041D\u0430\u0439\u0434\u0435\u043D\u043E \u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0439: ${g.codes.size}`))}catch(k){v.context===g&&(v.status.textContent=`\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0439 \u044F\u0437\u044B\u043A. ${N(k)}`)}})()}v.context===g&&(l&&(v.draft=""),d(v),g.complete&&(v.status.textContent=`\u041D\u0430\u0439\u0434\u0435\u043D\u043E \u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0439: ${g.codes.size}`))}})}D();Me();M();U();R();var Ge=[{id:"webhook",loader:()=>Promise.resolve().then(()=>(It(),Mt))},{id:"profile",loader:()=>Promise.resolve().then(()=>(Rt(),Bt))},{id:"commands",loader:()=>Promise.resolve().then(()=>(Ft(),zt))},{id:"menu",loader:()=>Promise.resolve().then(()=>(Kt(),Gt))},{id:"rights",loader:()=>Promise.resolve().then(()=>(Xt(),Qt))},{id:"settings",loader:()=>Promise.resolve().then(()=>(sn(),an))},{id:"dev",loader:()=>Promise.resolve().then(()=>(dn(),ln)),alwaysReload:!0}],un=100,pn=new EventTarget,_={api:null,me:null,webhook:null,raw:new Map,log:[],on:(e,t)=>pn.addEventListener(e,t),emit:e=>pn.dispatchEvent(new Event(e)),setWebhook(e){_.webhook=e,mn(),_.emit("webhook")},loadAvatar:()=>Ze(),refreshMe:async()=>{_.me=await _.api.call("getMe"),Je()}},xe=new Set,We=new Map,ke=new Map,ee=null,Ke=null;function Xn(e){_.log.unshift(e),_.log.length>un&&(_.log.length=un),e.ok&&e.method.startsWith("get")&&_.raw.set(e.method,e.response.result),_.emit("log")}async function eo({token:e,remember:t,apiBase:n}){let o=ft({token:e,baseUrl:n||F,onLog:Xn}),a=await o.call("getMe");_.api=o,_.me=a,wt(e,t),n?Z("apiBase",n):ge("apiBase"),document.body.classList.add("is-connected"),r("#connect-section").hidden=!0,r("#token").value="",r("#app").hidden=!1,r("#bot-caps").open=matchMedia("(min-width: 961px)").matches,Je(),Ze(),fn(),Ee(hn()??"webhook",{focus:!0}),window.scrollTo(0,0)}function to(){De(),ee&&URL.revokeObjectURL(ee),history.replaceState(null,"",location.pathname+location.search),location.reload()}function no(){let e=r("#connect-form"),t=r("#token"),n=r("#api-base"),o=r("#connect-error"),a=J("apiBase");a&&(n.value=a,r(".advanced",e).open=!0),e.addEventListener("submit",async d=>{d.preventDefault(),o.hidden=!0;let y=t.value.trim(),u=n.value.trim()?V(n.value):"";A([[t,rt(y)],[n,u?at(u):null]])&&await w(e.querySelector('[type="submit"]'),async()=>{try{await eo({token:y,remember:r("#remember").checked,apiBase:u})}catch(m){o.textContent=N(m),o.hidden=!1,m.network&&(r(".advanced",e).open=!0)}})});let c=kt();c&&(t.value=c.token,r("#remember").checked=c.remember,e.requestSubmit())}function Je(){let{me:e}=_;r("#bot-name").textContent=[e.first_name,e.last_name].filter(Boolean).join(" "),r("#bot-avatar-fallback").textContent=(e.first_name||"?").trim().charAt(0).toUpperCase();let t=r("#bot-username");t.textContent=e.username?`@${e.username}`:"",t.href=e.username?`https://t.me/${encodeURIComponent(e.username)}`:"#",r("#bot-id").textContent=String(e.id),r("#bot-flags").replaceChildren(...Qe.map(n=>{let o=!!e[n];return s("li",{class:o?"on":"off",title:n},s("span",{class:"flag-icon","aria-hidden":"true"},o?"\u2713":"\u2013"),s("span",{},i(`me.${n}`)),s("span",{class:"visually-hidden"},o?i("common.yes"):i("common.no")))})),mn()}function mn(){let e=r("#bot-webhook-status"),t=_.webhook;if(!t){e.replaceChildren("\u2026");return}t.url?t.last_error_date?e.replaceChildren(K(i("webhook.statusError"),"danger")):e.replaceChildren(K(i("webhook.statusActive"),"success")):e.replaceChildren(K(i("webhook.statusPolling"),"neutral"))}async function Ze(){let e=r("#bot-avatar");e.querySelector("img")?.remove();try{let n=(await _.api.call("getUserProfilePhotos",{user_id:_.me.id,limit:1})).photos?.[0];if(!n?.length)return;let o=n.find(d=>d.width>=160)??n[n.length-1],a=await _.api.call("getFile",{file_id:o.file_id}),c;try{let d=await _.api.fetchFile(a.file_path);ee&&URL.revokeObjectURL(ee),ee=URL.createObjectURL(d),c=ee}catch{c=_.api.fileUrl(a.file_path)}e.append(s("img",{src:c,alt:"",width:112,height:112,referrerpolicy:"no-referrer"}))}catch{}}async function fn(){try{let e=await _.api.call("getMyStarBalance");r("#bot-stars").textContent=`\u2B50 ${e.amount}`}catch{r("#bot-stars").textContent="\u2014"}}function hn(){let e=location.hash.slice(1);return Ge.some(t=>t.id===e)?e:null}function Ee(e,{focus:t=!1}={}){Ke=e;for(let n of x('[role="tab"]')){let o=n.dataset.tab===e;n.setAttribute("aria-selected",String(o)),n.tabIndex=o?0:-1,o&&t&&n.focus()}for(let n of Ge)r(`#panel-${n.id}`).hidden=n.id!==e;location.hash.slice(1)!==e&&history.replaceState(null,"",`#${e}`),gn(e)}async function oo(e){return We.has(e.id)?We.get(e.id):(ke.has(e.id)||ke.set(e.id,e.loader().then(t=>{let n=t.default;return n.init(_),We.set(e.id,n),n}).finally(()=>ke.delete(e.id))),ke.get(e.id))}async function gn(e,t=!1){let n=Ge.find(a=>a.id===e);if(!_.api||xe.has(e)&&!t&&!n.alwaysReload)return;xe.add(e);let o=r(`#panel-${e}`);o.classList.add("is-loading");try{await(await oo(n)).load(_)}catch(a){xe.delete(e),b(a)}finally{o.classList.remove("is-loading")}}function ro(){let e=x('[role="tab"]');for(let t of e)t.addEventListener("click",()=>Ee(t.dataset.tab)),t.addEventListener("keydown",n=>{let o=e.indexOf(t),a={ArrowRight:o+1,ArrowLeft:o-1,Home:0,End:e.length-1}[n.key];a!==void 0&&(n.preventDefault(),Ee(e[(a+e.length)%e.length].dataset.tab,{focus:!0}))});window.addEventListener("hashchange",()=>{let t=hn();t&&_.api&&t!==Ke&&Ee(t)})}function ao(){St(_)}function so(){document.addEventListener("click",e=>{for(let t of x(".dropdown[open]"))t.contains(e.target)||(t.open=!1)}),io()}function io(){let e=r("#theme-toggle"),t=()=>document.documentElement.dataset.theme??(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=()=>e.setAttribute("aria-pressed",String(t()==="dark"));n(),e.addEventListener("click",()=>{let o=t()==="dark"?"light":"dark";document.documentElement.dataset.theme=o,Z("theme",o),n()})}function co(){for(let e of x("[data-reveal]"))e.addEventListener("click",()=>{let t=document.getElementById(e.dataset.reveal),n=t.type==="password";t.type=n?"text":"password",e.setAttribute("aria-pressed",String(n)),e.textContent=i(n?"common.hide":"common.show")});for(let e of x("[data-copy-from]"))e.addEventListener("click",()=>G(document.getElementById(e.dataset.copyFrom).textContent));r("#disconnect").addEventListener("click",to),r("#refresh-all").addEventListener("click",e=>w(e.currentTarget,async()=>{try{_.me=await _.api.call("getMe"),Je(),Ze(),fn(),xe.clear(),await gn(Ke)}catch(t){b(t)}}))}function lo(){tt(),so(),r("#app")&&(co(),ao(),vt(),ro(),no())}lo();})();
+</script>
+</body></html>

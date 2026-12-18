@@ -2,11 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loadLocales, LANGS } from '../scripts/build.mjs';
 import { UPDATE_TYPES, ADMIN_RIGHTS, ME_FLAGS, COMMAND_SCOPES, UPDATE_GROUPS } from '../src/assets/js/data.js';
 import { setDictionary, hasKey, t, tp } from '../src/assets/js/i18n.js';
 
-const JS_DIR = new URL('../src/assets/js/', import.meta.url).pathname;
+const JS_DIR = fileURLToPath(new URL('../src/assets/js/', import.meta.url));
 
 async function jsFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });

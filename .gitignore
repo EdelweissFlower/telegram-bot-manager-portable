@@ -6,3 +6,11 @@ Thumbs.db
 .idea/
 .vscode/
 .lighthouseci/
+
+# Local browser screenshots and network audit reports.
+verification/
+scripts/audit-network.mjs
+.env
+.env.*
+!.env.example
+*.log

@@ -1,7 +1,8 @@
-name: CI
+name: Portable build and tests
 
-# Runs once per pull request update (no duplicate push runs); main is checked by the deploy workflow.
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -9,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: portable-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -20,56 +21,16 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
       - run: npm test
-      - run: npm run build
+      - run: npm run build:portable
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:portable
+      - name: Package portable edition
+        run: zip -j telegram-bot-manager-portable-ru.zip dist-portable/*
       - uses: actions/upload-artifact@v4
         with:
-          name: dist
-          path: dist
-          include-hidden-files: true
-          retention-days: 3
-
-  e2e:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ runner.arch }}-1.65.1
-      - name: Install Playwright
-        run: |
-          npm install --no-save playwright@1.65.1
-          npx playwright install --with-deps chromium
-      # Mocked Bot API flows; fails on any console error or CSP violation.
-      - run: node scripts/screenshots.mjs --no-shots
-
-  lighthouse:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-      - run: npx --yes @lhci/cli@0.15.1 autorun
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lighthouse-reports
-          path: .lighthouseci
-          include-hidden-files: true
+          name: telegram-bot-manager-portable-ru
+          path: dist-portable/
           retention-days: 14
