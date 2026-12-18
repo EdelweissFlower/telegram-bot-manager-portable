@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile, mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
 
-const url = new URL('../dist-portable/telegram-bot-manager.html', import.meta.url).href;
+const url = process.env.PORTABLE_TEST_HTML
+  ? pathToFileURL(resolve(process.env.PORTABLE_TEST_HTML)).href
+  : new URL('../dist-portable/telegram-bot-manager.html', import.meta.url).href;
 const html = await readFile(new URL(url), 'utf8');
 assert(!/src="(?!data:)/.test(html), 'all scripts and images are embedded');
 assert(!/unsafe-inline|unsafe-eval/.test(html), 'CSP only permits hashed scripts/styles');

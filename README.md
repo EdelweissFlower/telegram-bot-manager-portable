@@ -4,6 +4,8 @@
 
 ## Скачать и запустить
 
+**[Скачать готовую портативную сборку ZIP](https://github.com/EdelweissFlower/telegram-bot-manager-portable/raw/refs/heads/main/telegram-bot-manager-portable-ru.zip)**
+
 1. Скачайте [готовый ZIP](https://github.com/EdelweissFlower/telegram-bot-manager-portable/raw/refs/heads/main/telegram-bot-manager-portable-ru.zip).
 2. Распакуйте архив в любую папку.
 3. Откройте `telegram-bot-manager.html` в актуальном Chrome, Chromium, Edge или Firefox. В Windows также есть `Запустить.cmd`.
@@ -48,7 +50,9 @@ npx playwright install chromium
 npm run test:portable
 ```
 
-Результат: [dist-portable/](dist-portable/). Готовая сборка и ZIP включены в репозиторий. Playwright и esbuild нужны только для сборки и тестов, а не для запуска HTML.
+При самостоятельной сборке файлы появятся в локальной папке `dist-portable/`.
+
+Для обычного запуска [скачайте готовую сборку ZIP](https://github.com/EdelweissFlower/telegram-bot-manager-portable/raw/refs/heads/main/telegram-bot-manager-portable-ru.zip), распакуйте её и откройте `telegram-bot-manager.html` из распакованной папки. Playwright и esbuild нужны только для сборки и тестов, а не для запуска HTML.
 
 Браузерные тесты используют вымышленные токены и подменённый API. Проверяются вход, вкладки, локализации, сохранение кэша после перезагрузки и повторного входа, разделение ботов и областей, ошибки API и мобильная вёрстка. Настоящий токен для тестов не нужен. Локальные отчёты и файлы `.env` исключены из Git.
 
